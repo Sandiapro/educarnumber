@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprende los Números</title>
+    <link rel="stylesheet" href="css/actividad1.css">
+</head>
+<body>
+
+<div class="ui">
+    <h1>🍎 Ordena las Manzanas 🍎</h1>
+    <div id="orden">Números: </div>
+    <br>
+    <!-- Botón oculto inicialmente -->
+<button id="btnSiguiente" class="btn-siguiente" onclick="irAlJuego()" style="display: none;">
+    ⭐ ¡A JUGAR AHORA! 🚀
+</button>
+    </button>
+</div>
+
+<div class="escena">
+    <div class="arbol">
+        <div class="tronco"></div>
+        <div class="follaje c3"></div>
+        <div class="follaje c2"></div>
+        <div class="follaje c4"></div>
+        <div class="follaje c1"></div>
+
+        <div class="manzana m1" onclick="tocar(1, this)">1</div>
+        <div class="manzana m2" onclick="tocar(2, this)">2</div>
+        <div class="manzana m3" onclick="tocar(3, this)">3</div>
+        <div class="manzana m4" onclick="tocar(4, this)">4</div>
+        <div class="manzana m5" onclick="tocar(5, this)">5</div>
+        <div class="manzana m6" onclick="tocar(6, this)">6</div>
+        <div class="manzana m7" onclick="tocar(7, this)">7</div>
+        <div class="manzana m8" onclick="tocar(8, this)">8</div>
+        <div class="manzana m9" onclick="tocar(9, this)">9</div>
+        <div class="manzana m10" onclick="tocar(10, this)">10</div>
+    </div>
+</div>
+
+<div class="pasto"></div>
+
+<script src="js/actividad1.js"></script>
+</body>
+</html>
+

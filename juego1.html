@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Suma y Resta</title>
+    <link rel="stylesheet" href="css/juego1.css">
+</head>
+<body>
+    <div class="interfaz-juego">
+        <div class="marcador">Cestas llenas: <span id="puntos">0</span></div>
+        <div class="operacion-nube">
+            <span id="pregunta">¿Cuánto es 2 + 1?</span>
+        </div>
+    </div>
+
+    <div class="escena-granja">
+        <!-- Personajes animados (puedes usar GIFs o imágenes) -->
+        <div class="pony applejack"></div>
+        <div class="pony rainbow"></div>
+
+        <div class="arbol-sumas">
+            <!-- Las manzanas se generarán aquí con JS -->
+        </div>
+
+        <div class="cesta-contenedor">
+            <div class="cesta"></div>
+            <div id="contador-cesta">0</div>
+        </div>
+    </div>
+
+    <script src="js/juego1.js"></script>
+</body>
+</html>

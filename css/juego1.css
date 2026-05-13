@@ -1,0 +1,79 @@
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(#74b9ff, #a29bfe); /* Cielo mágico */
+    overflow: hidden;
+    font-family: 'Comic Sans MS', sans-serif;
+}
+
+.operacion-nube {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 20px 50px;
+    border-radius: 100px;
+    font-size: 3rem;
+    color: #6c5ce7;
+    box-shadow: 0 10px 0 #dfe6e9;
+    border: 5px solid #a29bfe;
+    z-index: 100;
+}
+
+.escena-granja {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    background: url('https://img.freepik.com/free-vector/farm-landscape-with-hills-apple-trees_107791-2856.jpg') bottom center/cover;
+}
+
+/* Ponies (Simulación con colores si no tienes la imagen) */
+.pony {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    bottom: 120px;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.applejack { 
+    left: 10%; 
+    background-image: url('https://upload.wikimedia.org/wikipedia/en/d/d3/Applejack_pony.png'); 
+}
+
+.rainbow { 
+    right: 10%; 
+    background-image: url('https://upload.wikimedia.org/wikipedia/en/thumb/0/0b/Rainbow_Dash_pony.png/220px-Rainbow_Dash_pony.png');
+}
+
+.cesta-contenedor {
+    position: absolute;
+    bottom: 50px;
+    left: 15%;
+    text-align: center;
+}
+
+.cesta {
+    width: 120px;
+    height: 80px;
+    background: #8b4513;
+    border-radius: 0 0 50px 50px;
+    border: 5px solid #5d2906;
+}
+
+#contador-cesta {
+    font-size: 2rem;
+    font-weight: bold;
+    color: white;
+    text-shadow: 2px 2px #000;
+}
+
+/* Animación de las manzanas al caer */
+.manzana-sumas {
+    position: absolute;
+    font-size: 4rem;
+    cursor: pointer;
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}

@@ -1,0 +1,352 @@
+/* =========================
+   ESTILO GENERAL
+========================= */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: 'Arial Rounded MT Bold', sans-serif;
+
+    overflow: hidden;
+    position: relative;
+}
+
+/* FONDO ANIMADO */
+body::before {
+    content: "";
+
+    position: absolute;
+    inset: -30px;
+
+    background-image: url("../img/equestria.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    z-index: -1;
+
+    animation: moverFondo 18s ease-in-out infinite alternate;
+
+    transform: scale(1.05);
+}
+
+
+/* CAPA MÁGICA */
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        rgba(255, 192, 203, 0.25),
+        rgba(173, 216, 230, 0.2)
+    );
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* =========================
+   NUBES
+========================= */
+
+.nube {
+    position: absolute;
+    background: rgba(255,255,255,0.35);
+
+    border-radius: 100px;
+    filter: blur(12px);
+
+    animation: moverNube linear infinite;
+    z-index: 2;
+}
+
+
+/* MOVIMIENTO SUAVE */
+@keyframes moverFondo {
+
+    0% {
+        transform:
+            scale(1.05)
+            translate(0px, 0px);
+    }
+
+    25% {
+        transform:
+            scale(1.08)
+            translate(-10px, -5px);
+    }
+
+    50% {
+        transform:
+            scale(1.06)
+            translate(8px, 4px);
+    }
+
+    75% {
+        transform:
+            scale(1.09)
+            translate(-6px, 8px);
+    }
+
+    100% {
+        transform:
+            scale(1.05)
+            translate(5px, -5px);
+    }
+}
+
+@keyframes moverNube {
+    from {
+        transform: translateX(-300px);
+    }
+
+    to {
+        transform: translateX(120vw);
+    }
+}
+
+/* =========================
+   ESTRELLAS
+========================= */
+
+.estrella {
+    position: absolute;
+
+    width: 5px;
+    height: 5px;
+
+    background: white;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 10px white,
+        0 0 20px white;
+
+    animation: brillar 2s infinite alternate;
+
+    z-index: 2;
+}
+
+@keyframes brillar {
+    from {
+        opacity: 0.3;
+        transform: scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.4);
+    }
+}
+
+/* =========================
+   CONTENEDOR PRINCIPAL
+========================= */
+
+.container {
+    position: relative;
+    z-index: 10;
+
+    width: min(420px, 90%);
+    padding: 35px;
+
+    border-radius: 35px;
+
+    background: rgba(255,255,255,0.18);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border: 3px solid rgba(255,255,255,0.5);
+
+    box-shadow:
+        0 8px 32px rgba(0,0,0,0.2),
+        0 0 30px rgba(255,255,255,0.3);
+
+    text-align: center;
+
+    animation: flotar 4s ease-in-out infinite;
+}
+
+@keyframes flotar {
+    0%,100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.game-logo {
+    width: 180px;
+    max-width: 100%;
+
+    margin-bottom: 10px;
+}
+
+/* =========================
+   TITULOS
+========================= */
+
+h2 {
+    color: white;
+    font-size: 32px;
+
+    margin-bottom: 10px;
+
+    text-shadow:
+        0 0 10px #ff8fd8,
+        0 0 20px white;
+}
+
+h3 {
+    color: white;
+    margin-top: 20px;
+}
+
+/* =========================
+   INPUT
+========================= */
+
+.input-box input {
+    width: 85%;
+
+    padding: 14px;
+
+    border: none;
+    outline: none;
+
+    border-radius: 15px;
+
+    font-size: 16px;
+    text-align: center;
+
+    background: rgba(255,255,255,0.9);
+
+    box-shadow:
+        inset 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* =========================
+   AVATARES
+========================= */
+
+.avatars-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+
+    flex-wrap: wrap;
+
+    margin-top: 20px;
+}
+
+.avatar-item img {
+    width: 90px;
+    height: 90px;
+
+    object-fit: cover;
+
+    border-radius: 20px;
+
+    border: 4px solid white;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+
+    box-shadow:
+        0 0 15px rgba(255,255,255,0.5);
+}
+
+/* HOVER */
+.avatar-item img:hover {
+    transform: scale(1.08);
+
+    box-shadow:
+        0 0 20px #fff,
+        0 0 30px #ffb6ff;
+}
+
+/* SELECCIONADO */
+.avatar-item img.selected {
+    border-color: #ffd700;
+
+    transform: scale(1.12);
+
+    background: #fffde7;
+
+    box-shadow:
+        0 0 20px #ffd700,
+        0 0 40px #fff200;
+
+    animation: pulsoDorado 1.5s infinite;
+}
+
+@keyframes pulsoDorado {
+    0% {
+        box-shadow: 0 0 15px #ffd700;
+    }
+
+    50% {
+        box-shadow:
+            0 0 35px #fff200,
+            0 0 50px #ffd700;
+    }
+
+    100% {
+        box-shadow: 0 0 15px #ffd700;
+    }
+}
+
+/* =========================
+   BOTON
+========================= */
+
+.btn-ingresar {
+    margin-top: 25px;
+
+    padding: 14px 35px;
+
+    border: none;
+    border-radius: 20px;
+
+    background: linear-gradient(
+        45deg,
+        #ff77c8,
+        #ffb6ff
+    );
+
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    box-shadow:
+        0 5px 15px rgba(255,105,180,0.5);
+}
+
+.btn-ingresar:hover {
+    transform: scale(1.05);
+
+    background: linear-gradient(
+        45deg,
+        #ff4fb0,
+        #ff9df5
+    );
+}

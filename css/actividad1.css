@@ -1,0 +1,152 @@
+:root {
+    --hoja-oscura: #1a5e20;
+    --hoja-media: #2e7d32;
+    --hoja-clara: #4caf50;
+    --madera: #5d4037;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(#87ceeb, #e0f7fa);
+    font-family: 'Comic Sans MS', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centrado horizontal global */
+}
+
+/* INTERFAZ */
+.ui {
+    text-align: center;
+    padding: 20px;
+    z-index: 100;
+}
+
+h1 { color: #2e4600; text-shadow: 2px 2px white; margin: 0; }
+
+#orden {
+    background: white;
+    padding: 10px 30px;
+    border-radius: 50px;
+    font-size: 1.3rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    margin-top: 10px;
+    display: inline-block;
+}
+
+/* ESCENA CENTRALIZADA */
+.escena {
+    position: relative;
+    width: 100%;
+    flex-grow: 1;
+    display: flex;
+    justify-content: center; 
+    align-items: center;    
+}
+
+/* ÁRBOL NATURAL REFORMADO */
+.arbol {
+    position: relative;
+    width: 500px;
+    height: 600px;
+    display: flex;
+    justify-content: center;
+    transform-origin: bottom center;
+    animation: balanceoNatural 6s ease-in-out infinite;
+}
+
+@keyframes balanceoNatural {
+    0%, 100% { transform: rotate(-0.8deg); }
+    50% { transform: rotate(0.8deg); }
+}
+
+.tronco {
+    position: absolute;
+    bottom: 0;
+    width: 80px;
+    height: 350px;
+    background: linear-gradient(to right, #3e2723, var(--madera), #3e2723);
+    border-radius: 10px;
+    box-shadow: 10px 0 20px rgba(0,0,0,0.2);
+}
+
+/* Follaje Orgánico (Capas superpuestas para forma irregular) */
+.follaje {
+    position: absolute;
+    background: var(--hoja-media);
+    border-radius: 50%;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2));
+}
+
+.c1 { width: 350px; height: 250px; top: 50px; left: 75px; background: var(--hoja-clara); z-index: 4; }
+.c2 { width: 400px; height: 300px; top: 120px; left: 20px; background: var(--hoja-media); z-index: 3; }
+.c3 { width: 420px; height: 320px; top: 150px; left: 60px; background: var(--hoja-oscura); z-index: 2; }
+.c4 { width: 300px; height: 200px; top: 100px; right: 10px; background: var(--hoja-media); z-index: 3; }
+
+/* MANZANAS */
+.manzana {
+    position: absolute;
+    width: 75px;
+    height: 75px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+    z-index: 50;
+    transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.manzana::after {
+    content: "🍎";
+    position: absolute;
+    font-size: 70px;
+    z-index: -1;
+}
+
+/* Posiciones repartidas por las "ramas" */
+.m1{ top:80px; left:210px; } 
+.m2{ top:150px; left:120px; } .m3{ top:150px; left:300px; }
+.m4{ top:230px; left:60px; }  .m5{ top:230px; left:210px; } .m6{ top:230px; left:360px; }
+.m7{ top:320px; left:100px; } .m8{ top:320px; left:210px; } .m9{ top:320px; left:320px; } 
+.m10{ top:200px; left:210px; }
+
+/* PASTO */
+.pasto {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100px;
+    background: #388e3c;
+    z-index: 1;
+    border-top: 5px solid #2e7d32;
+}
+
+/* ... (mismo código anterior de body, tronco y follaje) ... */
+
+/* MANZANAS REUBICADAS PARA NO TAPARSE */
+/* He distribuido las manzanas en un abanico más amplio */
+.m1  { top: 50px;  left: 212px; } /* Punta alta */
+.m2  { top: 130px; left: 100px; } 
+.m3  { top: 130px; left: 320px; }
+.m4  { top: 210px; left: 30px;  } 
+.m5  { top: 200px; left: 212px; } 
+.m6  { top: 210px; left: 390px; }
+.m7  { top: 300px; left: 80px;  } 
+.m8  { top: 320px; left: 180px; } 
+.m9  { top: 320px; left: 260px; } 
+.m10 { top: 300px; left: 360px; }
+
+/* ESTADO AL CAER AL PASTO */
+.en-suelo {
+    position: fixed !important;
+    z-index: 200;
+    pointer-events: none;
+    /* Aumentamos el tamaño al caer (escala 1.1 o 1.2 para que se vean grandes) */
+    transform: scale(1.1) !important; 
+    transition: all 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
