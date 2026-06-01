@@ -1,0 +1,654 @@
+/* =========================================
+                GENERAL
+========================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* =========================================
+                BODY
+========================================= */
+
+body{
+
+    font-family:'Press Start 2P', cursive;
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    position:relative;
+
+    background:black;
+}
+
+/* =========================================
+            FONDO EQUESTRIA
+========================================= */
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background-image:
+    url("../img/Equestria.png");
+
+    background-size:cover;
+
+    background-position:center center;
+
+    background-repeat:no-repeat;
+
+    animation:bgZoom 20s ease-in-out infinite alternate;
+
+    filter:
+    brightness(.95)
+    saturate(1.1);
+
+    z-index:-2;
+
+    transform-origin:center;
+}
+
+/* animación fondo */
+
+@keyframes bgZoom{
+
+    0%{
+        transform:scale(1);
+    }
+
+    100%{
+        transform:scale(1.05);
+    }
+}
+
+/* brillo mágico */
+
+body::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+    radial-gradient(
+        rgba(255,255,255,.05),
+        transparent 70%
+    );
+
+    z-index:-1;
+}
+
+/* =========================================
+            FONDO ESTRELLAS
+========================================= */
+
+.stars{
+
+    position:absolute;
+
+    inset:0;
+
+    background-image:
+    radial-gradient(white 1px, transparent 1px);
+
+    background-size:50px 50px;
+
+    opacity:.3;
+
+    animation:moveStars 12s linear infinite;
+}
+
+@keyframes moveStars{
+
+    from{
+        transform:translateY(0);
+    }
+
+    to{
+        transform:translateY(-60px);
+    }
+}
+
+/* =========================================
+                  NUBES
+========================================= */
+
+.cloud{
+
+    position:absolute;
+
+    width:250px;
+    height:80px;
+
+    background:white;
+
+    border-radius:100px;
+
+    opacity:.2;
+
+    filter:blur(4px);
+}
+
+.cloud1{
+
+    top:80px;
+
+    left:-300px;
+
+    animation:cloudMove 20s linear infinite;
+}
+
+.cloud2{
+
+    bottom:100px;
+
+    right:-300px;
+
+    animation:cloudMove2 25s linear infinite;
+}
+
+@keyframes cloudMove{
+
+    to{
+        transform:translateX(1800px);
+    }
+}
+
+@keyframes cloudMove2{
+
+    to{
+        transform:translateX(-1800px);
+    }
+}
+
+/* =========================================
+               CONTENEDOR
+========================================= */
+
+.container{
+
+    position:relative;
+
+    z-index:2;
+
+    width:100%;
+
+    min-height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:20px;
+
+    gap:18px;
+
+    text-align:center;
+}
+
+/* =========================================
+                  LOGO
+========================================= */
+
+.logo{
+
+    width:280px;
+
+    max-width:80%;
+
+    display:block;
+
+    margin:0 auto;
+
+    object-fit:contain;
+
+    image-rendering:pixelated;
+
+    filter:
+    drop-shadow(0 0 10px rgba(255,255,255,.5))
+    drop-shadow(0 0 20px rgba(255,120,220,.3));
+
+    animation:floatLogo 3s ease-in-out infinite;
+}
+
+/* hover */
+
+.logo:hover{
+
+    transform:scale(1.03);
+}
+
+/* animación */
+
+@keyframes floatLogo{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(10px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+/* =========================================
+          PERSONAJE PRINCIPAL
+========================================= */
+
+.main-character{
+
+    width:120px;
+
+    image-rendering:pixelated;
+
+    animation:floatCharacter 2s ease-in-out infinite;
+
+    filter:
+    drop-shadow(0 0 10px white)
+    drop-shadow(0 0 20px rgba(255,120,220,.5));
+}
+
+@keyframes floatCharacter{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-8px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+/* =========================================
+                  LOGIN
+========================================= */
+
+.login-box{
+
+    width:430px;
+
+    max-width:95%;
+
+    padding:30px;
+
+    border-radius:35px;
+
+    background:rgba(255,255,255,.10);
+
+    backdrop-filter:blur(6px);
+
+    border:2px solid rgba(255,255,255,.3);
+
+    box-shadow:
+    0 0 25px rgba(255,255,255,.3),
+    0 0 50px rgba(255,120,220,.2);
+
+    text-align:center;
+
+    margin:0 auto;
+}
+
+.login-box h2{
+
+    color:white;
+
+    font-size:24px;
+
+    margin-bottom:20px;
+
+    text-shadow:0 0 10px #ff79d2;
+}
+
+/* =========================================
+                  INPUT
+========================================= */
+
+.input-box{
+
+    display:flex;
+
+    align-items:center;
+
+    background:rgba(255,255,255,.85);
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    margin-bottom:18px;
+
+    transition:.3s;
+}
+
+.input-box:focus-within{
+
+    box-shadow:0 0 15px #ff8ce0;
+}
+
+.input-box span{
+
+    padding:12px;
+
+    font-size:16px;
+}
+
+.input-box input{
+
+    width:100%;
+
+    border:none;
+
+    outline:none;
+
+    padding:12px;
+
+    font-size:13px;
+
+    background:transparent;
+}
+
+/* =========================================
+                BOTON INGRESAR
+========================================= */
+
+.iniciar-btn{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    width:100%;
+
+    padding:16px;
+
+    margin-top:15px;
+
+    border-radius:25px;
+
+    text-decoration:none;
+
+    color:white;
+
+    font-size:15px;
+
+    font-weight:bold;
+
+    background:linear-gradient(
+        90deg,
+        #ff74d4,
+        #ff9de7,
+        #caa5ff
+    );
+
+    border:2px solid rgba(255,255,255,.4);
+
+    box-shadow:
+    0 0 15px rgba(255,255,255,.3),
+    0 0 30px rgba(255,120,220,.4);
+
+    transition:.3s;
+
+    cursor:pointer;
+}
+
+/* hover */
+
+.iniciar-btn:hover{
+
+    transform:
+    translateY(-4px)
+    scale(1.03);
+
+    color:white;
+
+    text-decoration:none;
+
+    box-shadow:
+    0 0 20px white,
+    0 0 40px #ff8ce0;
+}
+
+/* click */
+
+.iniciar-btn:active{
+
+    transform:scale(.97);
+}
+
+/* =========================================
+                 MENSAJE
+========================================= */
+
+.message{
+
+    margin-top:15px;
+
+    color:white;
+
+    font-size:12px;
+}
+
+/* =========================================
+               PERSONAJES
+========================================= */
+
+.characters{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:18px;
+
+    flex-wrap:wrap;
+
+    margin-top:5px;
+}
+
+.character{
+
+    width:120px;
+
+    padding:12px;
+
+    border-radius:25px;
+
+    background:rgba(255,255,255,.15);
+
+    border:3px solid transparent;
+
+    backdrop-filter:blur(5px);
+
+    text-align:center;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.character:hover{
+
+    transform:translateY(-8px) scale(1.05);
+
+    border-color:white;
+
+    box-shadow:
+    0 0 15px white,
+    0 0 30px #ff9de7;
+}
+
+.character.active{
+
+    border-color:white;
+
+    transform:scale(1.05);
+
+    animation:glowPulse 1s infinite alternate;
+
+    box-shadow:
+    0 0 15px white,
+    0 0 30px #ff9de7;
+}
+
+.character img{
+
+    width:80px;
+
+    height:80px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:4px solid white;
+
+    image-rendering:pixelated;
+
+    transition:.3s;
+}
+
+.character:hover img{
+
+    transform:scale(1.08);
+}
+
+.character p{
+
+    margin-top:10px;
+
+    color:white;
+
+    font-size:10px;
+
+    font-weight:bold;
+}
+
+@keyframes glowPulse{
+
+    from{
+
+        box-shadow:
+        0 0 10px white,
+        0 0 20px #ff9de7;
+    }
+
+    to{
+
+        box-shadow:
+        0 0 20px white,
+        0 0 40px #ff74d4;
+    }
+}
+
+/* =========================================
+                  BRILLOS
+========================================= */
+
+.sparkle{
+
+    position:absolute;
+
+    width:8px;
+    height:8px;
+
+    background:white;
+
+    border-radius:50%;
+
+    animation:sparkleAnim 2s infinite;
+}
+
+@keyframes sparkleAnim{
+
+    0%{
+
+        transform:scale(0);
+
+        opacity:0;
+    }
+
+    50%{
+
+        transform:scale(1);
+
+        opacity:1;
+    }
+
+    100%{
+
+        transform:scale(0);
+
+        opacity:0;
+    }
+}
+
+/* =========================================
+                RESPONSIVE
+========================================= */
+
+@media(max-width:768px){
+
+    .logo{
+        width:220px;
+    }
+
+    .main-character{
+        width:90px;
+    }
+
+    .login-box{
+        width:90%;
+    }
+
+    .characters{
+        gap:12px;
+    }
+
+    .character{
+        width:100px;
+    }
+
+    .character img{
+        width:70px;
+        height:70px;
+    }
+}

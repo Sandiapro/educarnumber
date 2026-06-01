@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Tren Matemático de las Montañas</title>
+
+    <link rel="stylesheet"
+    href="css/juego4.css">
+
+</head>
+
+<body>
+
+    <!-- CIELO -->
+    <div class="cielo">
+
+        <div class="sol"></div>
+
+        <div class="nube nube1"></div>
+        <div class="nube nube2"></div>
+        <div class="nube nube3"></div>
+
+        <div class="arcoiris"></div>
+
+    </div>
+
+    <!-- PANEL SUPERIOR -->
+
+    <div class="panel">
+
+        <h1>
+            🚂 Tren Matemático
+        </h1>
+
+        <div class="objetivo">
+
+            Ordena los números
+            de menor a mayor
+
+        </div>
+
+        <div class="puntaje">
+
+            ⭐ Estrellas:
+            <span id="puntos">0</span>
+
+        </div>
+
+    </div>
+
+    <!-- MONTAÑAS -->
+
+    <div class="montana fondo"></div>
+
+    <div class="montana medio"></div>
+
+    <div class="montana frente"></div>
+
+    <!-- ÁRBOLES -->
+
+    <div class="arbol a1"></div>
+    <div class="arbol a2"></div>
+    <div class="arbol a3"></div>
+    <div class="arbol a4"></div>
+    <div class="arbol a5"></div>
+    <div class="arbol a6"></div>
+
+    <!-- FLORES -->
+
+    <div class="flor f1"></div>
+    <div class="flor f2"></div>
+    <div class="flor f3"></div>
+    <div class="flor f4"></div>
+
+    <!-- ESTACIÓN -->
+
+    <div class="estacion">
+
+        <div class="techo"></div>
+
+        <div class="cartel">
+
+            🚉 Estación Arcoíris
+
+        </div>
+
+    </div>
+
+    <!-- VÍAS -->
+
+    <div class="vias">
+
+        <div class="riel superior"></div>
+
+        <div class="durmientes"></div>
+
+        <div class="riel inferior"></div>
+
+    </div>
+
+    <!-- TREN -->
+
+    <div id="tren">
+
+        <div class="locomotora">
+
+            <div class="chimenea"></div>
+
+            <div class="cabina"></div>
+
+            <div class="rueda"></div>
+
+            <div class="rueda rueda2"></div>
+
+        </div>
+
+        <div class="vagon"
+             draggable="true">
+
+            <span class="numero">
+                1234
+            </span>
+
+        </div>
+
+        <div class="vagon"
+             draggable="true">
+
+            <span class="numero">
+                5678
+            </span>
+
+        </div>
+
+        <div class="vagon"
+             draggable="true">
+
+            <span class="numero">
+                3456
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- MENSAJE -->
+
+    <div id="mensaje">
+
+        Arrastra los vagones para
+        ordenarlos correctamente.
+
+    </div>
+
+    <!-- BOTONES -->
+
+    <div class="botones">
+
+        <button id="btnComprobar">
+
+            ✅ Comprobar
+
+        </button>
+
+        <button id="btnNuevo">
+
+            🌈 Nuevo Nivel
+
+        </button>
+
+    </div>
+
+    <script src="js/Matematicas.js"></script>
+
+</body>
+</html>

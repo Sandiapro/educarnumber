@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+  content="width=device-width, initial-scale=1.0">
+
+  <title>
+    Juguemos con Suma y Resta
+  </title>
+
+  <link
+    rel="icon"
+    type="image/png"
+    href="./img/favicon.png"
+  >
+
+  <link
+    rel="stylesheet"
+    href="css/juego.css"
+  >
+
+  <!-- CONFETI -->
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+</head>
+
+<body>
+
+  <!-- FONDO -->
+
+  <div class="Biblioteca-bg"></div>
+
+  <!-- INICIO -->
+
+  <div
+    class="pantalla-inicio"
+    id="inicio"
+  >
+
+    <div class="mensaje">
+
+      <h1>
+        SUMA Y RESTA
+      </h1>
+
+      <p>
+
+        Bienvenida 🌈
+
+        <br><br>
+
+        ¿Estás preparada para comenzar?
+
+        <br><br>
+
+        Arrastra el número correcto
+        hacia el recuadro mágico 💖
+
+      </p>
+
+      <button id="btnComenzar">
+
+        COMENZAR
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- JUEGO -->
+
+  <div
+    class="game-container oculto"
+    id="juego"
+  >
+
+    <!-- PANEL -->
+
+    <div class="panel-info">
+
+      <!-- PUNTOS -->
+
+      <div class="score">
+
+        ⭐ Puntos:
+        <span id="puntos">
+          0
+        </span>
+
+      </div>
+
+      <!-- INTENTOS -->
+
+      <div class="intentos-box">
+
+        🖤 Intentos:
+        <span id="intentos">
+          2
+        </span>
+
+      </div>
+
+    </div>
+
+    <!-- CAJA -->
+
+    <div class="game-box">
+
+      <h1 class="titulo">
+
+        🌸 SUMA Y RESTA 🌸
+
+      </h1>
+
+      <!-- OPERACION -->
+
+      <div class="question-box">
+
+        <span id="num1">
+          5
+        </span>
+
+        <span id="operador">
+          +
+        </span>
+
+        <span id="num2">
+          3
+        </span>
+
+        <span>
+          =
+        </span>
+
+        <!-- RESPUESTA -->
+
+        <div
+          class="answer-box"
+          id="dropZone"
+        >
+
+          ?
+
+        </div>
+
+      </div>
+
+      <!-- OPCIONES -->
+
+      <div
+        class="options"
+        id="options"
+      >
+      </div>
+
+      <!-- RESULTADO FINAL -->
+
+      <div
+        class="resultado-final oculto"
+        id="resultadoFinal"
+      >
+
+        <h2>
+
+          🎉 ACTIVIDAD FINALIZADA 🎉
+
+        </h2>
+
+        <p>
+
+          ✅ Correctas:
+          <span id="finalCorrectas">
+            0
+          </span>
+
+        </p>
+
+        <p>
+
+          ❌ Incorrectas:
+          <span id="finalIncorrectas">
+            0
+          </span>
+
+        </p>
+
+        <p>
+
+          ⭐ Puntaje:
+          <span id="finalPuntaje">
+            0
+          </span>
+
+        </p>
+
+        <p id="mensajeFinal">
+        </p>
+
+      </div>
+
+      <!-- BOTON -->
+
+      <button
+        class="final-btn"
+        id="finalBtn"
+        style="display:none;"
+      >
+
+        Siguiente ➜
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- AUDIOS -->
+
+  <!-- CORRECTO -->
+
+  <audio id="correcto">
+
+    <source
+      src="./audio/correcto.mp3"
+      type="audio/mpeg"
+    >
+
+  </audio>
+
+  <!-- INCORRECTO -->
+
+  <audio id="incorrecto">
+
+    <source
+      src="./audio/incorrecto.mp3"
+      type="audio/mpeg"
+    >
+
+  </audio>
+
+  <!-- TRISTE -->
+
+  <audio id="triste">
+
+    <source
+      src="./audio/triste.mp3"
+      type="audio/mpeg"
+    >
+
+  </audio>
+
+  <!-- JS -->
+
+  <script
+    defer
+    src="js/sumademanzanas.js"
+  ></script>
+
+</body>
+
+</html>

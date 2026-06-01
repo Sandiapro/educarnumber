@@ -1,0 +1,902 @@
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* ========================================
+                BODY
+======================================== */
+
+body{
+
+    width:100%;
+    height:100vh;
+
+    overflow:hidden;
+
+    position:relative;
+
+    font-family:
+    'Comic Sans MS',
+    cursive;
+
+    background:
+    linear-gradient(
+        180deg,
+        #87ceeb 0%,
+        #b8ecff 50%,
+        #d9f99d 100%
+    );
+}
+
+/* ========================================
+                PANEL
+======================================== */
+
+.panel{
+
+    position:absolute;
+
+    top:15px;
+
+    left:50%;
+
+    transform:
+    translateX(-50%);
+
+    text-align:center;
+
+    z-index:50;
+}
+
+.panel h1{
+
+    color:white;
+
+    font-size:3rem;
+
+    text-shadow:
+    3px 3px 10px
+    rgba(0,0,0,.4);
+}
+
+.objetivo{
+
+    margin-top:10px;
+
+    padding:10px 20px;
+
+    border-radius:20px;
+
+    background:
+    rgba(255,255,255,.8);
+
+    font-size:20px;
+}
+
+.puntaje{
+
+    margin-top:10px;
+
+    color:white;
+
+    font-size:24px;
+
+    font-weight:bold;
+}
+
+/* ========================================
+                SOL
+======================================== */
+
+.sol{
+
+    position:absolute;
+
+    top:40px;
+
+    right:60px;
+
+    width:120px;
+
+    height:120px;
+
+    border-radius:50%;
+
+    background:#ffd54f;
+
+    box-shadow:
+    0 0 50px #ffd54f;
+}
+
+/* ========================================
+                NUBES
+======================================== */
+
+.nube{
+
+    position:absolute;
+
+    background:white;
+
+    border-radius:50px;
+
+    opacity:.9;
+}
+
+.nube::before,
+.nube::after{
+
+    content:"";
+
+    position:absolute;
+
+    background:white;
+
+    border-radius:50%;
+}
+
+.nube1{
+
+    width:180px;
+    height:60px;
+
+    top:70px;
+    left:80px;
+}
+
+.nube1::before{
+
+    width:80px;
+    height:80px;
+
+    left:20px;
+    top:-30px;
+}
+
+.nube1::after{
+
+    width:70px;
+    height:70px;
+
+    right:20px;
+    top:-25px;
+}
+
+.nube2{
+
+    width:220px;
+    height:70px;
+
+    top:120px;
+    right:280px;
+}
+
+.nube3{
+
+    width:160px;
+    height:55px;
+
+    top:40px;
+    left:500px;
+}
+
+/* ========================================
+                AVES
+======================================== */
+
+.aves{
+
+    position:absolute;
+
+    top:120px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    font-size:28px;
+
+    z-index:20;
+}
+
+/* ========================================
+                ARCOIRIS
+======================================== */
+
+.arcoiris{
+
+    position:absolute;
+
+    top:130px;
+
+    left:50%;
+
+    transform:
+    translateX(-50%);
+
+    width:350px;
+    height:180px;
+
+    border-top:
+    12px solid red;
+
+    border-radius:
+    350px 350px 0 0;
+
+    opacity:.7;
+}
+
+/* ========================================
+            MONTAÑAS
+======================================== */
+
+.montana{
+
+    position:absolute;
+
+    width:120%;
+
+    left:-10%;
+}
+
+.fondo{
+
+    height:320px;
+
+    bottom:220px;
+
+    background:
+    linear-gradient(
+        #365314,
+        #4d7c0f
+    );
+
+    border-radius:
+    45% 55%
+    0 0;
+}
+
+.medio{
+
+    height:260px;
+
+    bottom:170px;
+
+    background:
+    linear-gradient(
+        #4d7c0f,
+        #65a30d
+    );
+
+    border-radius:
+    40% 60%
+    0 0;
+}
+
+.frente{
+
+    height:220px;
+
+    bottom:130px;
+
+    background:
+    linear-gradient(
+        #65a30d,
+        #84cc16
+    );
+
+    border-radius:
+    50% 50%
+    0 0;
+}
+
+/* ========================================
+                ÁRBOLES
+======================================== */
+
+.arbol{
+
+    position:absolute;
+
+    bottom:150px;
+
+    width:0;
+    height:0;
+
+    border-left:
+    35px solid transparent;
+
+    border-right:
+    35px solid transparent;
+
+    border-bottom:
+    90px solid #15803d;
+}
+
+.arbol::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:-9px;
+
+    top:85px;
+
+    width:18px;
+
+    height:45px;
+
+    background:#6b4423;
+}
+
+.a1{left:80px;}
+.a2{left:220px; transform:scale(1.2);}
+.a3{left:400px;}
+.a4{right:400px; transform:scale(.9);}
+.a5{right:220px; transform:scale(1.3);}
+.a6{right:80px;}
+.a7{left:600px; transform:scale(1.4);}
+.a8{left:750px; transform:scale(.8);}
+.a9{right:550px; transform:scale(1.1);}
+.a10{right:700px; transform:scale(1.5);}
+
+/* ========================================
+                FLORES
+======================================== */
+
+.flor{
+
+    position:absolute;
+
+    bottom:115px;
+
+    width:18px;
+    height:18px;
+
+    border-radius:50%;
+}
+
+.f1{
+    left:180px;
+    background:#ff69b4;
+}
+
+.f2{
+    left:500px;
+    background:#facc15;
+}
+
+.f3{
+    right:350px;
+    background:#60a5fa;
+}
+
+.f4{
+    right:150px;
+    background:#fb7185;
+}
+
+.f5{
+
+    left:650px;
+
+    background:#a855f7;
+}
+
+.f6{
+
+    left:850px;
+
+    background:#f97316;
+}
+
+.f7{
+
+    right:550px;
+
+    background:#06b6d4;
+}
+
+.f8{
+
+    right:750px;
+
+    background:#ec4899;
+}
+
+/* ========================================
+                PASTO
+======================================== */
+
+.pasto{
+
+    position:absolute;
+
+    bottom:0;
+
+    width:100%;
+
+    height:140px;
+
+    background:
+    linear-gradient(
+        #4ade80,
+        #22c55e
+    );
+
+    z-index:1;
+}
+
+/* ========================================
+                ESTACIÓN
+======================================== */
+
+.estacion{
+
+    position:absolute;
+
+    right:50px;
+
+    bottom:170px;
+
+    width:300px;
+
+    height:190px;
+
+    background:#fff8dc;
+
+    border:5px solid #8b5a2b;
+
+    border-radius:20px;
+
+    box-shadow:
+    0 10px 20px
+    rgba(0,0,0,.2);
+
+    z-index:10;
+}
+
+.reloj{
+
+    position:absolute;
+
+    top:50px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    font-size:30px;
+}
+
+.ventana{
+
+    position:absolute;
+
+    width:45px;
+
+    height:45px;
+
+    background:#93c5fd;
+
+    border:3px solid #2563eb;
+
+    border-radius:8px;
+}
+
+.v1{
+
+    left:35px;
+
+    top:95px;
+}
+
+.v2{
+
+    right:35px;
+
+    top:95px;
+}
+
+.puerta{
+
+    position:absolute;
+
+    width:60px;
+
+    height:75px;
+
+    background:#8b5a2b;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    bottom:0;
+
+    border-radius:
+    10px 10px 0 0;
+}
+
+.techo{
+
+    width:100%;
+
+    height:40px;
+
+    background:#dc2626;
+
+    border-radius:
+    20px 20px 0 0;
+}
+
+.cartel{
+
+    text-align:center;
+
+    margin-top:35px;
+
+    font-size:20px;
+
+    font-weight:bold;
+}
+
+/* ========================================
+            ANDÉN
+======================================== */
+
+.anden{
+
+    position:absolute;
+
+    right:15px;
+
+    bottom:130px;
+
+    width:340px;
+
+    height:30px;
+
+    background:#9ca3af;
+
+    border-radius:10px;
+
+    box-shadow:
+    inset 0 4px 8px
+    rgba(0,0,0,.25);
+
+    z-index:8;
+}
+
+/* ========================================
+                VÍAS
+======================================== */
+
+.vias{
+
+    position:absolute;
+
+    bottom:95px;
+
+    width:100%;
+}
+
+.riel{
+
+    width:100%;
+
+    height:10px;
+
+    background:#444;
+}
+
+.durmientes{
+
+    height:35px;
+
+    background:
+    repeating-linear-gradient(
+        90deg,
+        #8b5a2b 0px,
+        #8b5a2b 30px,
+        transparent 30px,
+        transparent 60px
+    );
+}
+
+/* ========================================
+                TREN
+======================================== */
+
+#tren{
+
+    position:absolute;
+
+    left:100px;
+
+    bottom:110px;
+
+    display:flex;
+
+    align-items:flex-end;
+
+    gap:15px;
+
+    z-index:20;
+
+    transition:2s;
+}
+
+/* LOCOMOTORA */
+
+.locomotora{
+
+    width:260px;
+
+    height:145px;
+
+    background:
+    linear-gradient(
+        #2563eb,
+        #1d4ed8
+    );
+
+    border-radius:
+    25px;
+
+    position:relative;
+
+    overflow:visible;
+}
+
+.locomotora .frente{
+
+    position:absolute;
+
+    width:80px;
+
+    height:95px;
+
+    left:-35px;
+
+    top:25px;
+
+    background:#1e40af;
+
+    border-radius:
+    50px 0 0 50px;
+}
+
+.foco{
+
+    position:absolute;
+
+    width:28px;
+
+    height:28px;
+
+    background:#fde047;
+
+    border-radius:50%;
+
+    left:-15px;
+
+    top:58px;
+
+    box-shadow:
+    0 0 20px #fde047;
+}
+
+.chimenea{
+
+    position:absolute;
+
+    width:30px;
+    height:60px;
+
+    background:#222;
+
+    left:30px;
+    top:-45px;
+
+    border-radius:10px;
+}
+
+.cabina{
+
+    position:absolute;
+
+    width:70px;
+    height:60px;
+
+    background:#93c5fd;
+
+    right:15px;
+    top:15px;
+
+    border-radius:10px;
+}
+
+/* RUEDAS */
+
+.rueda{
+
+    position:absolute;
+
+    width:40px;
+    height:40px;
+
+    background:#222;
+
+    border-radius:50%;
+
+    bottom:-20px;
+
+    left:35px;
+}
+
+.rueda2{
+
+    left:140px;
+}
+
+/* VAGONES */
+
+.vagon{
+
+    width:210px;
+
+    height:130px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #8b5cf6,
+        #c084fc
+    );
+
+    border-radius:25px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    cursor:grab;
+
+    box-shadow:
+    0 10px 20px
+    rgba(0,0,0,.25);
+
+    position:relative;
+}
+
+.vagon::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:15px;
+
+    width:120px;
+
+    height:25px;
+
+    background:
+    rgba(255,255,255,.4);
+
+    border-radius:10px;
+}
+
+.ventanasVagon{
+
+    position:absolute;
+
+    top:18px;
+
+    left:20px;
+
+    width:150px;
+
+    height:28px;
+
+    border-radius:8px;
+
+    background:
+    repeating-linear-gradient(
+        90deg,
+        #93c5fd 0px,
+        #93c5fd 25px,
+        white 25px,
+        white 35px
+    );
+}
+
+.numero{
+
+    color:white;
+
+    font-size:38px;
+
+    margin-top:25px;
+
+    font-weight:bold;
+}
+
+/* ========================================
+                MENSAJE
+======================================== */
+
+#mensaje{
+
+    position:absolute;
+
+    left:50%;
+
+    transform:
+    translateX(-50%);
+
+    bottom:30px;
+
+    padding:12px 25px;
+
+    background:
+    rgba(255,255,255,.9);
+
+    border-radius:20px;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    box-shadow:
+    0 5px 15px
+    rgba(0,0,0,.15);
+}
+
+/* ========================================
+                BOTONES
+======================================== */
+
+.botones{
+
+    position:absolute;
+
+    top:170px;
+
+    right:30px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+}
+
+button{
+
+    padding:12px 20px;
+
+    border:none;
+
+    border-radius:15px;
+
+    background:#7c3aed;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:16px;
+}
+
+button:hover{
+
+    transform:scale(1.05);
+}

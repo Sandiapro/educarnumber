@@ -1,62 +1,122 @@
+
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Suma y Resta - Juego Educativo</title>
-    
-    <link rel="icon" href="img/icono.png" type="image/png">
-    <link rel="stylesheet" href="css/style.css">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Login</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+    rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+    href="css/style.css">
+
 </head>
 
 <body>
 
 
-<div class="nube" style="top: 10%; width: 200px; height: 100px; animation-duration: 25s;"></div>
-<div class="nube" style="top: 40%; width: 150px; height: 40px; animation-duration: 18s; animation-delay: -5s;"></div>
-<div class="nube" style="top: 70%; width: 250px; height: 80px; animation-duration: 35s; opacity: 0.2;"></div>
+    <div class="equestria-bg"></div>
 
-<div class="estrella" style="top: 15%; left: 10%;"></div>
-<div class="estrella" style="top: 80%; left: 85%; animation-delay: 1s;"></div>
-<div class="estrella" style="top: 50%; left: 90%; animation-delay: 0.5s;"></div>
-<div class="estrella" style="top: 20%; left: 70%;"></div>
 
-    <!-- Audio fondo -->
-    <!-- AUDIO DE FONDO -->
-        <audio autoplay loop>
-        <source src="musica-mlp.mp3" type="audio/mpeg">
-    </audio>
-    <!-- Confetti -->
+    <div class="stars"></div>
+
+
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+
+
+    <div class="sparkle"
+         style="top:10%; left:20%;"></div>
+
+    <div class="sparkle"
+         style="top:20%; left:70%;"></div>
+
+    <div class="sparkle"
+         style="top:70%; left:40%;"></div>
+
+    <div class="sparkle"
+         style="top:80%; left:80%;"></div>
+
+ 
+    <main class="container">
+
+
+        <img class="logo"
+        src="img/logo.png"
+        alt="Logo">
+
+
+        <section class="login-box">
+
+            <h2>Inicio de sesión</h2>
+
+            <div class="input-box">
+
+                <span>💖</span>
+
+                <input
+                    id="nombre"
+                    type="text"
+                    placeholder="Ingresa su usuario">
+
+            </div>
+
+            <button
+                class="iniciar-btn login-btn"
+                onclick="validarIngreso()"
+            >
+                ✨ Iniciar ✨
+            </button>
+
+
+            <p class="message"></p>
+
+        </section>
+
+
+        <section class="characters">
+
+            <div class="character avatar-item"
+                onclick="seleccionarAvatar(this)">
+
+                <img src="img/Avatar1.png"
+                alt="Rainbow Dash">
+
+            </div>
+
+            <div class="character avatar-item"
+                onclick="seleccionarAvatar(this)">
+
+                <img src="img/Avatar2.png"
+                alt="Fluttershy">
+
+            </div>
+
+            <div class="character avatar-item"
+                onclick="seleccionarAvatar(this)">
+
+                <img src="img/Avatar3.png"
+                alt="Pinkie Pie">
+
+            </div>
+
+        </section>
+
+    </main>
+
+
     <canvas id="confetti"></canvas>
 
-    <div class="container">
-        <div class="logo-wrapper">
-            <img src="img/juego.png" alt="Plataforma Educativa" class="game-logo">
-        </div>
+    <script src="js/Script.js"></script>
 
-        <h2>¡BIENVENIDO!</h2>
-        
-        <div class="input-box">
-            <input type="text" placeholder="Escribe tu nombre aquí" id="nombre">
-        </div>
-
-        <h3>Selecciona tu Avatar</h3>
-
-        <div class="avatars-grid">
-            <div class="avatar-item" onclick="seleccionarAvatar(this)">
-                <img src="img/Avatar1.jpg">
-            </div>
-            <div class="avatar-item" onclick="seleccionarAvatar(this)">
-                <img src="img/avatar2.png">
-            </div>
-            <div class="avatar-item" onclick="seleccionarAvatar(this)">
-                <img src="img/avatar3.png">
-            </div>
-        </div>
-
-        <button class="btn-ingresar" onclick="validarIngreso()">INGRESAR</button>
-    </div>
-
-    <script src="js/script.js"></script>
 </body>
+
 </html>
