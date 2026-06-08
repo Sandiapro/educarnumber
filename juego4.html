@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receta Mágica</title>
+    <link rel="stylesheet" href="css/edu-games.css">
+</head>
+<body>
+    <audio id="bg-audio" autoplay loop>
+        <source src="musica-mlp.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="page">
+        <div class="header">
+            <img src="img/icono.png" alt="Receta Mágica">
+            <div class="header-text">
+                <h1>Receta Mágica</h1>
+                <p>Suma tiempos y construye la receta completa en la cocina de Pony.</p>
+            </div>
+        </div>
+
+        <div class="main">
+            <div class="scene kitchen-scene">
+                <div class="scene-icon">🍲</div>
+                <div class="scene-label">Cocina en movimiento</div>
+                <div class="scene-message">Suma minutos para que el plato esté listo.</div>
+            </div>
+
+            <div class="card">
+                <div class="question-title" id="question-title">¿Cuánto tiempo dura la receta?</div>
+                <div id="recipe" class="receipt"></div>
+                <div class="grid" id="options"></div>
+            </div>
+
+            <div class="score-panel">
+                <div class="score-box">Pregunta <span id="current">1</span> / 4</div>
+                <div class="score-box">Aciertos <span id="score">0</span></div>
+            </div>
+
+            <div class="result-panel" id="result" style="display:none;">
+                <h2>¡Tiempo completado!</h2>
+                <p>Has terminado la Receta Mágica.</p>
+                <p>Puntos: <span id="final-score">0</span> / 4</p>
+                <div class="btn-group">
+                    <a class="button" href="juegos4to.html">Volver al menú</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                recipe: ['Preparar mezcla 15 min', 'Hornear 20 min'],
+                options: ['30 minutos', '35 minutos', '40 minutos'],
+                answer: '35 minutos'
+            },
+            {
+                recipe: ['Cocinar 25 min', 'Decorar 10 min', 'Servir 5 min'],
+                options: ['35 minutos', '40 minutos', '45 minutos'],
+                answer: '40 minutos'
+            },
+            {
+                recipe: ['Preparar 20 min', 'Reposar 1 hora'],
+                options: ['1 hora y 20 minutos', '1 hora y 10 minutos', '1 hora y 30 minutos'],
+                answer: '1 hora y 20 minutos'
+            },
+            {
+                recipe: ['Batir 10 min', 'Hornear 30 min', 'Enfriar 15 min'],
+                options: ['55 minutos', '50 minutos', '45 minutos'],
+                answer: '55 minutos'
+            }
+        ];
+
+        let current = 0;
+        let score = 0;
+
+        const currentEl = document.getElementById('current');
+        const scoreEl = document.getElementById('score');
+        const recipeEl = document.getElementById('recipe');
+        const optionsEl = document.getElementById('options');
+        const resultEl = document.getElementById('result');
+        const finalScoreEl = document.getElementById('final-score');
+        const kitchenScene = document.querySelector('.kitchen-scene');
+
+        function speak(text) {
+            if (!window.speechSynthesis) return;
+            const msg = new SpeechSynthesisUtterance(text);
+            msg.lang = 'es-ES';
+            msg.rate = 0.95;
+            window.speechSynthesis.speak(msg);
+        }
+
+        function loadQuestion() {
+            const question = questions[current];
+            currentEl.textContent = current + 1;
+            recipeEl.innerHTML = question.recipe.map(item => `<div>${item}</div>`).join('');
+            optionsEl.innerHTML = '';
+            question.options.forEach(value => {
+                const button = document.createElement('button');
+                button.className = 'option';
+                button.textContent = value;
+                button.addEventListener('click', () => selectOption(value, button));
+                optionsEl.appendChild(button);
+            });
+            speak('¿Cuánto tiempo dura la receta?');
+        }
+
+        function selectOption(value, button) {
+            const question = questions[current];
+            const correct = value === question.answer;
+            button.classList.add(correct ? 'correct' : 'wrong');
+            if (correct) {
+                score += 1;
+                scoreEl.textContent = score;
+                kitchenScene.classList.add('bubbles');
+                setTimeout(() => kitchenScene.classList.remove('bubbles'), 700);
+                speak('¡Muy bien!');
+            } else {
+                kitchenScene.classList.add('shake');
+                setTimeout(() => kitchenScene.classList.remove('shake'), 350);
+                speak('No es correcto. Sigue adelante.');
+            }
+            Array.from(optionsEl.children).forEach(btn => btn.disabled = true);
+            setTimeout(() => {
+                current += 1;
+                if (current < questions.length) {
+                    loadQuestion();
+                } else {
+                    finishGame();
+                }
+            }, 700);
+        }
+
+        function finishGame() {
+            localStorage.setItem('pony-complete-4', 'true');
+            finalScoreEl.textContent = score;
+            resultEl.style.display = 'block';
+            speak('Buen trabajo. Completaste la Receta Mágica.');
+        }
+
+        loadQuestion();
+    </script>
+</body>
+</html>

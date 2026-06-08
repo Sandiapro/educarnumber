@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rainbow Math Flight</title>
+    <link rel="stylesheet" href="css/caja1.css">
+</head>
+<body>
+
+<div id="game">
+
+    <div class="sky"></div>
+
+    <div class="hud">
+        <div class="score-box">
+            ⭐ <span id="score">0</span>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div id="progress"></div>
+            </div>
+        </div>
+
+        <div class="lives" id="lives">
+            ❤️❤️❤️
+        </div>
+    </div>
+
+    <div id="player">
+        <img src="img/rainbow.png" alt="Rainbow Dash">
+    </div>
+
+    <div id="track">
+        <div class="cloud-question" data-answered="false">
+            <h2>7 + 5 = ?</h2>
+            <div class="answers">
+                <button class="answer" data-correct="false">10</button>
+                <button class="answer" data-correct="true">12</button>
+                <button class="answer" data-correct="false">14</button>
+            </div>
+        </div>
+
+        <div class="cloud-question" data-answered="false">
+            <h2>15 - 6 = ?</h2>
+            <div class="answers">
+                <button class="answer" data-correct="false">7</button>
+                <button class="answer" data-correct="false">8</button>
+                <button class="answer" data-correct="true">9</button>
+            </div>
+        </div>
+
+        <div class="cloud-question" data-answered="false">
+            <h2>9 + 3 = ?</h2>
+            <div class="answers">
+                <button class="answer" data-correct="false">11</button>
+                <button class="answer" data-correct="true">12</button>
+                <button class="answer" data-correct="false">13</button>
+            </div>
+        </div>
+
+        <div class="cloud-question" data-answered="false">
+            <h2>20 - 8 = ?</h2>
+            <div class="answers">
+                <button class="answer" data-correct="false">10</button>
+                <button class="answer" data-correct="false">11</button>
+                <button class="answer" data-correct="true">12</button>
+            </div>
+        </div>
+
+        <div id="goal">🌈</div>
+    </div>
+
+    <div class="message hidden" id="message">
+        <div class="message-box">
+            <h1 id="message-title">¡Felicidades!</h1>
+            <p id="message-text">Rainbow llegó al portal mágico porque resolviste todas las sumas y restas.</p>
+            <button id="restart">Jugar otra vez</button>
+        </div>
+    </div>
+
+    <audio id="sound-correct" src="sonidos/click.mp3" preload="auto"></audio>
+    <audio id="sound-wrong" src="sonidos/click.mp3" preload="auto"></audio>
+</div>
+
+<script src="js/caja.js"></script>
+
+</body>
+</html>

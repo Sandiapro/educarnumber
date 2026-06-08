@@ -1,183 +1,98 @@
-
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-    content="width=device-width, initial-scale=1.0">
-
-    <title>Tren Matemático de las Montañas</title>
-
-    <link rel="stylesheet"
-    href="css/juego4.css">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4° Básico - Selección de Juegos</title>
+    <link rel="stylesheet" href="css/juegos4to.css">
 </head>
-
 <body>
+    <audio id="bg-audio" autoplay loop>
+        <source src="musica-mlp.mp3" type="audio/mpeg">
+    </audio>
 
-    <!-- CIELO -->
-    <div class="cielo">
+    <div class="menu-shell">
+        <header class="menu-header">
+            <div class="menu-title">
+                <img src="img/icono.png" alt="Selección de Juegos" class="menu-logo">
+                <div>
+                    <p class="small-label">4° Básico</p>
+                    <h1>Selección de Juegos</h1>
+                    <p class="intro">Completa todos los juegos para terminar la aventura educativa. Selecciona un juego y diviértete con desafíos dinámicos.</p>
+                </div>
+            </div>
 
-        <div class="sol"></div>
+            <div class="status-panel">
+                <span class="status-label">Progreso general</span>
+                <div class="progress-bar">
+                    <div id="progress-fill"></div>
+                </div>
+                <div class="progress-text"><span id="completed-count">0</span> / 6 juegos completos</div>
+            </div>
+        </header>
 
-        <div class="nube nube1"></div>
-        <div class="nube nube2"></div>
-        <div class="nube nube3"></div>
+        <main class="cards-grid">
+            <a class="card-link" href="juego2.html" data-game="1">
+                <div class="card-icon">🚀</div>
+                <div class="card-content">
+                    <h2>Juego 1</h2>
+                    <p>Vuelo Matemático</p>
+                </div>
+                <div class="card-status" id="status-game-1">Pendiente</div>
+            </a>
 
-        <div class="arcoiris"></div>
+            <a class="card-link" href="tren-matematico.html" data-game="2">
+                <div class="card-icon">🚂</div>
+                <div class="card-content">
+                    <h2>Juego 2</h2>
+                    <p>Tren Matemático de las Montañas</p>
+                </div>
+                <div class="card-status" id="status-game-2">Pendiente</div>
+            </a>
 
+            <a class="card-link" href="juego3.html" data-game="3">
+                <div class="card-icon">🛒</div>
+                <div class="card-content">
+                    <h2>Juego 3</h2>
+                    <p>Mercado Pony</p>
+                </div>
+                <div class="card-status" id="status-game-3">Pendiente</div>
+            </a>
+
+            <a class="card-link" href="juego4.html" data-game="4">
+                <div class="card-icon">🍰</div>
+                <div class="card-content">
+                    <h2>Juego 4</h2>
+                    <p>Receta Pony</p>
+                </div>
+                <div class="card-status" id="status-game-4">Pendiente</div>
+            </a>
+
+            <a class="card-link" href="juego5.html" data-game="5">
+                <div class="card-icon">🌸</div>
+                <div class="card-content">
+                    <h2>Juego 5</h2>
+                    <p>Jardín de Multiplicación</p>
+                </div>
+                <div class="card-status" id="status-game-5">Pendiente</div>
+            </a>
+
+            <a class="card-link" href="juego6.html" data-game="6">
+                <div class="card-icon">📏</div>
+                <div class="card-content">
+                    <h2>Juego 6</h2>
+                    <p>Puente de Medidas</p>
+                </div>
+                <div class="card-status" id="status-game-6">Pendiente</div>
+            </a>
+        </main>
+
+        <footer class="menu-footer">
+            <div class="footer-text">Avanza por los juegos y desbloquea la alegría de completar 4° básico.</div>
+            <a class="btn btn-secondary" href="Bienvenido.html">🔙 Volver al inicio</a>
+        </footer>
     </div>
 
-    <!-- PANEL SUPERIOR -->
-
-    <div class="panel">
-
-        <h1>
-            🚂 Tren Matemático
-        </h1>
-
-        <div class="objetivo">
-
-            Ordena los números
-            de menor a mayor
-
-        </div>
-
-        <div class="puntaje">
-
-            ⭐ Estrellas:
-            <span id="puntos">0</span>
-
-        </div>
-
-    </div>
-
-    <!-- MONTAÑAS -->
-
-    <div class="montana fondo"></div>
-
-    <div class="montana medio"></div>
-
-    <div class="montana frente"></div>
-
-    <!-- ÁRBOLES -->
-
-    <div class="arbol a1"></div>
-    <div class="arbol a2"></div>
-    <div class="arbol a3"></div>
-    <div class="arbol a4"></div>
-    <div class="arbol a5"></div>
-    <div class="arbol a6"></div>
-
-    <!-- FLORES -->
-
-    <div class="flor f1"></div>
-    <div class="flor f2"></div>
-    <div class="flor f3"></div>
-    <div class="flor f4"></div>
-
-    <!-- ESTACIÓN -->
-
-    <div class="estacion">
-
-        <div class="techo"></div>
-
-        <div class="cartel">
-
-            🚉 Estación Arcoíris
-
-        </div>
-
-    </div>
-
-    <!-- VÍAS -->
-
-    <div class="vias">
-
-        <div class="riel superior"></div>
-
-        <div class="durmientes"></div>
-
-        <div class="riel inferior"></div>
-
-    </div>
-
-    <!-- TREN -->
-
-    <div id="tren">
-
-        <div class="locomotora">
-
-            <div class="chimenea"></div>
-
-            <div class="cabina"></div>
-
-            <div class="rueda"></div>
-
-            <div class="rueda rueda2"></div>
-
-        </div>
-
-        <div class="vagon"
-             draggable="true">
-
-            <span class="numero">
-                1234
-            </span>
-
-        </div>
-
-        <div class="vagon"
-             draggable="true">
-
-            <span class="numero">
-                5678
-            </span>
-
-        </div>
-
-        <div class="vagon"
-             draggable="true">
-
-            <span class="numero">
-                3456
-            </span>
-
-        </div>
-
-    </div>
-
-    <!-- MENSAJE -->
-
-    <div id="mensaje">
-
-        Arrastra los vagones para
-        ordenarlos correctamente.
-
-    </div>
-
-    <!-- BOTONES -->
-
-    <div class="botones">
-
-        <button id="btnComprobar">
-
-            ✅ Comprobar
-
-        </button>
-
-        <button id="btnNuevo">
-
-            🌈 Nuevo Nivel
-
-        </button>
-
-    </div>
-
-    <script src="js/Matematicas.js"></script>
-
+    <script src="js/juegos4to.js"></script>
 </body>
 </html>

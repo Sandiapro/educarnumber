@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jardín de Multiplicación</title>
+    <link rel="stylesheet" href="css/edu-games.css">
+</head>
+<body>
+    <audio id="bg-audio" autoplay loop>
+        <source src="musica-mlp.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="page">
+        <div class="header">
+            <img src="img/icono.png" alt="Jardín de Multiplicación">
+            <div class="header-text">
+                <h1>Jardín de Multiplicación</h1>
+                <p>Multiplica flores y pétalos para decorar el jardín mágico.</p>
+            </div>
+        </div>
+
+        <div class="main">
+            <div class="scene garden-scene">
+                <div class="scene-icon">🌸</div>
+                <div class="scene-label">Jardín en crecimiento</div>
+                <div class="scene-message">Cada respuesta correcta hace florecer más plantas.</div>
+            </div>
+
+            <div class="card">
+                <div class="question-title" id="question-title">¿Cuántos pétalos hay en total?</div>
+                <div id="garden" class="receipt"></div>
+                <div id="flower-row" class="flower-row"></div>
+                <div class="grid" id="options"></div>
+            </div>
+
+            <div class="score-panel">
+                <div class="score-box">Pregunta <span id="current">1</span> / 4</div>
+                <div class="score-box">Aciertos <span id="score">0</span></div>
+            </div>
+
+            <div class="result-panel" id="result" style="display:none;">
+                <h2>¡Jardín completo!</h2>
+                <p>Has terminado el Jardín de Multiplicación.</p>
+                <p>Puntos: <span id="final-score">0</span> / 4</p>
+                <div class="btn-group">
+                    <a class="button" href="juegos4to.html">Volver al menú</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                garden: '4 flores con 5 pétalos cada una',
+                rows: 4,
+                petals: 5,
+                options: [15, 20, 25],
+                answer: 20
+            },
+            {
+                garden: '3 ramos con 6 flores cada uno',
+                rows: 3,
+                petals: 6,
+                options: [16, 18, 20],
+                answer: 18
+            },
+            {
+                garden: '5 macetas con 4 margaritas',
+                rows: 5,
+                petals: 4,
+                options: [18, 20, 22],
+                answer: 20
+            },
+            {
+                garden: '2 canastas con 7 tulipanes',
+                rows: 2,
+                petals: 7,
+                options: [14, 12, 16],
+                answer: 14
+            }
+        ];
+
+        let current = 0;
+        let score = 0;
+
+        const currentEl = document.getElementById('current');
+        const scoreEl = document.getElementById('score');
+        const gardenEl = document.getElementById('garden');
+        const flowerRow = document.getElementById('flower-row');
+        const optionsEl = document.getElementById('options');
+        const resultEl = document.getElementById('result');
+        const finalScoreEl = document.getElementById('final-score');
+        const gardenScene = document.querySelector('.garden-scene');
+
+        function speak(text) {
+            if (!window.speechSynthesis) return;
+            const msg = new SpeechSynthesisUtterance(text);
+            msg.lang = 'es-ES';
+            msg.rate = 0.95;
+            window.speechSynthesis.speak(msg);
+        }
+
+        function loadQuestion() {
+            const question = questions[current];
+            currentEl.textContent = current + 1;
+            gardenEl.innerHTML = `<div>${question.garden}</div><div>Multiplica ${question.rows} × ${question.petals}</div>`;
+            flowerRow.innerHTML = Array.from({ length: question.rows }, () => '🌸').join(' ');
+            optionsEl.innerHTML = '';
+            question.options.forEach(value => {
+                const button = document.createElement('button');
+                button.className = 'option';
+                button.textContent = value;
+                button.addEventListener('click', () => selectOption(value, button));
+                optionsEl.appendChild(button);
+            });
+            speak('¿Cuántos pétalos hay en total?');
+        }
+
+        function selectOption(value, button) {
+            const question = questions[current];
+            const correct = value === question.answer;
+            button.classList.add(correct ? 'correct' : 'wrong');
+            if (correct) {
+                score += 1;
+                scoreEl.textContent = score;
+                gardenScene.classList.add('bloom');
+                setTimeout(() => gardenScene.classList.remove('bloom'), 700);
+                speak('¡Perfecto!');
+            } else {
+                gardenScene.classList.add('shake');
+                setTimeout(() => gardenScene.classList.remove('shake'), 350);
+                speak('Sigue practicando.');
+            }
+            Array.from(optionsEl.children).forEach(btn => btn.disabled = true);
+            setTimeout(() => {
+                current += 1;
+                if (current < questions.length) {
+                    loadQuestion();
+                } else {
+                    finishGame();
+                }
+            }, 700);
+        }
+
+        function finishGame() {
+            localStorage.setItem('pony-complete-5', 'true');
+            finalScoreEl.textContent = score;
+            resultEl.style.display = 'block';
+            speak('Muy bien. Has terminado el Jardín de Multiplicación.');
+        }
+
+        loadQuestion();
+    </script>
+</body>
+</html>
