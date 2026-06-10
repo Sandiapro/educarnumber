@@ -1,0 +1,1334 @@
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* ========================================
+                BODY
+======================================== */
+
+body{
+
+    width:100%;
+    height:100vh;
+
+    overflow:hidden;
+
+    position:relative;
+
+    font-family:
+    'Comic Sans MS',
+    cursive;
+
+    background:
+    linear-gradient(
+        180deg,
+        #87ceeb 0%,
+        #b8ecff 50%,
+        #d9f99d 100%
+    );
+}
+
+/* ========================================
+                PANEL
+======================================== */
+
+.panel{
+
+    position:absolute;
+
+    top:15px;
+
+    left:50%;
+
+    transform:
+    translateX(-50%);
+
+    text-align:center;
+
+    z-index:50;
+}
+
+.panel h1{
+
+    color:white;
+
+    font-size:3rem;
+
+    text-shadow:
+    3px 3px 10px
+    rgba(0,0,0,.4);
+}
+
+.objetivo{
+
+    margin-top:10px;
+
+    padding:10px 20px;
+
+    border-radius:20px;
+
+    background:
+    rgba(255,255,255,.8);
+
+    font-size:20px;
+}
+
+.puntaje{
+
+    margin-top:10px;
+
+    color:white;
+
+    font-size:24px;
+
+    font-weight:bold;
+}
+
+/* ========================================
+                SOL
+======================================== */
+
+.sol{
+
+    position:absolute;
+
+    top:40px;
+
+    right:60px;
+
+    width:120px;
+
+    height:120px;
+
+    border-radius:50%;
+
+    background:#ffd54f;
+
+    box-shadow:
+    0 0 50px #ffd54f;
+}
+
+/* ========================================
+                NUBES
+======================================== */
+
+.nube{
+
+    position:absolute;
+
+    background:white;
+
+    border-radius:50px;
+
+    opacity:.9;
+}
+
+.nube::before,
+.nube::after{
+
+    content:"";
+
+    position:absolute;
+
+    background:white;
+
+    border-radius:50%;
+}
+
+.nube1{
+
+    width:180px;
+    height:60px;
+
+    top:70px;
+    left:80px;
+}
+
+.nube1::before{
+
+    width:80px;
+    height:80px;
+
+    left:20px;
+    top:-30px;
+}
+
+.nube1::after{
+
+    width:70px;
+    height:70px;
+
+    right:20px;
+    top:-25px;
+}
+
+.nube2{
+
+    width:220px;
+    height:70px;
+
+    top:120px;
+    right:280px;
+}
+
+.nube3{
+
+    width:160px;
+    height:55px;
+
+    top:40px;
+    left:500px;
+}
+
+/* ========================================
+                AVES
+======================================== */
+
+.aves{
+
+    position:absolute;
+
+    top:120px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    font-size:28px;
+
+    z-index:20;
+}
+
+/* ========================================
+                ARCOIRIS
+======================================== */
+
+.arcoiris{
+
+    position:absolute;
+
+    left:50%;
+
+    top:30px;
+
+    transform:translateX(-50%);
+
+    width:1200px;
+
+    height:600px;
+
+    border-radius:
+    1200px 1200px 0 0;
+
+    background:#ff3b30;
+
+    z-index:0;
+}
+
+.arcoiris::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:0;
+
+    transform:translateX(-50%);
+
+    width:1040px;
+
+    height:520px;
+
+    border-radius:
+    1040px 1040px 0 0;
+
+    background:#ff9500;
+
+    box-shadow:
+
+    0 0 0 40px #ffd60a,
+    0 0 0 80px #32d74b,
+    0 0 0 120px #0a84ff,
+    0 0 0 160px #5e5ce6,
+    0 0 0 200px #bf5af2;
+}
+
+.arcoiris::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:0;
+
+    transform:translateX(-50%);
+
+    width:760px;
+
+    height:380px;
+
+    border-radius:
+    760px 760px 0 0;
+
+    background:
+    linear-gradient(
+        180deg,
+        #87ceeb 0%,
+        #b8ecff 60%,
+        transparent 100%
+    );
+}
+
+/* ========================================
+            MONTAÑAS
+======================================== */
+
+.montana{
+
+    position:absolute;
+
+    width:120%;
+
+    left:-10%;
+}
+
+.fondo{
+
+    height:320px;
+
+    bottom:220px;
+
+    background:
+    linear-gradient(
+        #365314,
+        #4d7c0f
+    );
+
+    border-radius:
+    45% 55%
+    0 0;
+}
+
+.medio{
+
+    height:260px;
+
+    bottom:170px;
+
+    background:
+    linear-gradient(
+        #4d7c0f,
+        #65a30d
+    );
+
+    border-radius:
+    40% 60%
+    0 0;
+}
+
+.frente{
+
+    height:220px;
+
+    bottom:130px;
+
+    background:
+    linear-gradient(
+        #65a30d,
+        #84cc16
+    );
+
+    border-radius:
+    50% 50%
+    0 0;
+}
+
+/* ========================================
+                ÁRBOLES
+======================================== */
+
+.arbol{
+
+    position:absolute;
+
+    bottom:150px;
+
+    width:0;
+    height:0;
+
+    border-left:
+    35px solid transparent;
+
+    border-right:
+    35px solid transparent;
+
+    border-bottom:
+    90px solid #15803d;
+}
+
+.arbol::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:-9px;
+
+    top:85px;
+
+    width:18px;
+
+    height:45px;
+
+    background:#6b4423;
+}
+
+.a1{left:40px; bottom:180px; transform:scale(0.8);}
+.a2{left:160px; bottom:260px; transform:scale(1.3);}
+.a3{left:350px; bottom:190px; transform:scale(0.9);}
+.a4{left:550px; bottom:320px; transform:scale(1.5);}
+.a5{left:760px; bottom:210px; transform:scale(1.1);}
+
+.a6{right:60px; bottom:180px; transform:scale(0.9);}
+.a7{right:180px; bottom:280px; transform:scale(1.4);}
+.a8{right:350px; bottom:350px; transform:scale(1.7);}
+.a9{right:520px; bottom:240px; transform:scale(1);}
+.a10{right:700px; bottom:190px; transform:scale(0.8);}
+
+/* ========================================
+                FLORES
+======================================== */
+
+.flor{
+
+    position:absolute;
+
+    bottom:115px;
+
+    width:18px;
+    height:18px;
+
+    border-radius:50%;
+}
+
+.f1{
+    left:180px;
+    background:#ff69b4;
+}
+
+.f2{
+    left:500px;
+    background:#facc15;
+}
+
+.f3{
+    right:350px;
+    background:#60a5fa;
+}
+
+.f4{
+    right:150px;
+    background:#fb7185;
+}
+
+.f5{
+
+    left:650px;
+
+    background:#a855f7;
+}
+
+.f6{
+
+    left:850px;
+
+    background:#f97316;
+}
+
+.f7{
+
+    right:550px;
+
+    background:#06b6d4;
+}
+
+.f8{
+
+    right:750px;
+
+    background:#ec4899;
+}
+
+.f9{left:90px;bottom:280px;background:#f97316;}
+.f10{left:300px;bottom:340px;background:#e879f9;}
+.f11{left:700px;bottom:260px;background:#06b6d4;}
+.f12{left:1000px;bottom:320px;background:#facc15;}
+
+.f13{right:120px;bottom:290px;background:#22c55e;}
+.f14{right:420px;bottom:350px;background:#ec4899;}
+.f15{right:650px;bottom:260px;background:#60a5fa;}
+.f16{right:850px;bottom:310px;background:#fb7185;}
+
+.arbusto{
+
+    position:absolute;
+
+    width:60px;
+    height:35px;
+
+    background:#22c55e;
+
+    border-radius:50px;
+
+    z-index:4;
+}
+
+.ab1{left:250px;bottom:220px;}
+.ab2{left:850px;bottom:280px;}
+.ab3{right:250px;bottom:250px;}
+.ab4{right:600px;bottom:320px;}
+.ab5{left:550px;bottom:360px;}
+
+/* ========================================
+                PASTO
+======================================== */
+
+.pasto{
+
+    position:absolute;
+
+    bottom:0;
+
+    width:100%;
+
+    height:140px;
+
+    background:
+    linear-gradient(
+        #4ade80,
+        #22c55e
+    );
+
+    z-index:1;
+}
+
+/* ========================================
+                ESTACIÓN BONITA
+======================================== */
+
+.estacion{
+
+    position:absolute;
+
+    right:140px;
+
+    bottom:210px;
+
+    width:360px;
+
+    height:240px;
+
+    background:#ffe8bd;
+
+    border-radius:35px 35px 12px 12px;
+
+    border:4px solid #c07a32;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.25);
+
+    z-index:15;
+}
+
+/* TECHO GRANDE */
+
+.techo{
+
+    position:absolute;
+
+    top:-5px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:390px;
+
+    height:70px;
+
+    background:
+    linear-gradient(
+        #ff3b30,
+        #d91f12
+    );
+
+    border-radius:
+    90px 90px 0 0;
+
+    box-shadow:
+    inset 0 -8px 0
+    rgba(0,0,0,.12);
+}
+
+/* RELOJ */
+
+.reloj{
+
+    position:absolute;
+
+    top:15px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:75px;
+
+    height:75px;
+
+    border-radius:50%;
+
+    background:white;
+
+    border:5px solid #8b5a2b;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:38px;
+
+    z-index:20;
+}
+
+/* CARTEL */
+
+.cartel{
+
+    position:absolute;
+
+    top:95px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:180px;
+
+    padding:6px 10px;
+
+    background:#fff8dc;
+
+    border:3px solid #8b5a2b;
+
+    border-radius:10px;
+
+    text-align:center;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    color:#5b3715;
+
+    box-shadow:
+    0 3px 8px rgba(0,0,0,.15);
+}
+
+/* ========================================
+        ARBOLES SUPERIORES
+======================================== */
+
+.arbolSuperior{
+
+    position:absolute;
+
+    width:70px;
+    height:100px;
+
+    z-index:3;
+}
+
+.arbolSuperior::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:28px;
+
+    bottom:0;
+
+    width:14px;
+
+    height:35px;
+
+    background:#7c4a21;
+}
+
+.arbolSuperior::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    top:0;
+
+    width:70px;
+
+    height:70px;
+
+    background:#4ade80;
+
+    border-radius:50%;
+
+    box-shadow:
+    20px 10px 0 #65a30d,
+    -20px 10px 0 #84cc16,
+    0 -15px 0 #4ade80;
+}
+
+.as1{
+    top:80px;
+    left:80px;
+    transform:scale(.8);
+}
+
+.as2{
+    top:50px;
+    left:280px;
+    transform:scale(1.1);
+}
+
+.as3{
+    top:70px;
+    left:500px;
+    transform:scale(.9);
+}
+
+.as4{
+    top:40px;
+    right:500px;
+    transform:scale(1.2);
+}
+
+.as5{
+    top:70px;
+    right:280px;
+    transform:scale(.9);
+}
+
+.as6{
+    top:90px;
+    right:80px;
+    transform:scale(.8);
+}
+
+/* VENTANAS */
+
+.ventana{
+
+    position:absolute;
+
+    width:65px;
+
+    height:80px;
+
+    background:#4fc3ff;
+
+    border:4px solid #1e6eb7;
+
+    border-radius:18px 18px 6px 6px;
+}
+
+.v1{
+
+    position:absolute;
+
+    left:25px;
+
+    bottom:25px;
+}
+
+.v2{
+
+    position:absolute;
+
+    right:25px;
+
+    bottom:25px;
+}
+
+/* PUERTA */
+
+.puerta{
+
+    position:absolute;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    bottom:0;
+
+    width:90px;
+
+    height:115px;
+
+    background:
+    linear-gradient(
+        #a85c22,
+        #7a3f16
+    );
+
+    border-radius:
+    40px 40px 0 0;
+
+    border:3px solid #6a3412;
+}
+
+/* MANILLA */
+
+.puerta::after{
+
+    content:"";
+
+    position:absolute;
+
+    right:15px;
+
+    top:55px;
+
+    width:10px;
+
+    height:10px;
+
+    border-radius:50%;
+
+    background:#ffd54f;
+}
+
+/* ========================================
+            ANDÉN
+======================================== */
+
+.anden{
+
+    position:absolute;
+
+    right:140px;
+
+    bottom:185px;
+
+    width:340px;
+
+    height:30px;
+
+    background:#9ca3af;
+
+    border-radius:10px;
+
+    box-shadow:
+    inset 0 4px 8px
+    rgba(0,0,0,.25);
+
+    z-index:8;
+}
+
+/* ========================================
+                VÍAS
+======================================== */
+
+.vias{
+
+    position:absolute;
+
+    bottom:110px;
+
+    width:100%;
+
+    height:80px;
+
+    z-index:5;
+}
+
+.riel.superior{
+
+    position:absolute;
+
+    top:10px;
+
+    width:100%;
+
+    height:8px;
+
+    background:
+    linear-gradient(
+        #777,
+        #444
+    );
+
+    box-shadow:
+    0 0 5px rgba(0,0,0,.4);
+}
+
+.riel.inferior{
+
+    position:absolute;
+
+    bottom:10px;
+
+    width:100%;
+
+    height:8px;
+
+    background:
+    linear-gradient(
+        #777,
+        #444
+    );
+
+    box-shadow:
+    0 0 5px rgba(0,0,0,.4);
+}
+
+.durmientes{
+
+    position:absolute;
+
+    top:0;
+
+    width:100%;
+
+    height:80px;
+
+    background:
+    repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 10px,
+        #7c4a21 10px,
+        #7c4a21 45px,
+        transparent 45px,
+        transparent 70px
+    );
+}
+
+/* ========================================
+                TREN
+======================================== */
+
+#tren{
+
+    position:absolute;
+
+    left:100px;
+
+    bottom:140px;
+
+    display:flex;
+
+    align-items:flex-end;
+
+    gap:15px;
+
+    z-index:20;
+
+    transition:2s;
+}
+
+/* LOCOMOTORA */
+
+.locomotora{
+
+    width:260px;
+
+    height:145px;
+
+    background:
+    linear-gradient(
+        #2563eb,
+        #1d4ed8
+    );
+
+    border-radius:
+    25px;
+
+    position:relative;
+
+    overflow:visible;
+}
+
+.locomotora .frente{
+
+    position:absolute;
+
+    width:80px;
+
+    height:95px;
+
+    left:-35px;
+
+    top:25px;
+
+    background:#1e40af;
+
+    border-radius:
+    50px 0 0 50px;
+}
+
+.foco{
+
+    position:absolute;
+
+    width:28px;
+
+    height:28px;
+
+    background:#fde047;
+
+    border-radius:50%;
+
+    left:-15px;
+
+    top:58px;
+
+    box-shadow:
+    0 0 20px #fde047;
+}
+
+.chimenea{
+
+    position:absolute;
+
+    width:30px;
+    height:60px;
+
+    background:#222;
+
+    left:25px;
+    top:-45px;
+
+    border-radius:10px;
+}
+
+/* HUMO DE LA CHIMENEA */
+.chimenea{
+    overflow:visible;
+}
+.chimenea .smoke{
+    position:absolute;
+    left:50%;
+    top:-10px;
+    width:12px;
+    height:12px;
+    transform:translateX(-50%);
+    pointer-events:none;
+}
+.chimenea .smoke::before,
+.chimenea .smoke::after{
+    content:"";
+    position:absolute;
+    left:50%;
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    background:rgba(200,200,200,0.9);
+    transform:translateX(-50%);
+    opacity:0;
+}
+.chimenea .smoke::before{
+    animation:rise 2s ease-in-out infinite;
+}
+.chimenea .smoke::after{
+    left:60%;
+    width:14px;
+    height:14px;
+    animation:rise 2.2s ease-in-out infinite .4s;
+}
+
+/* versión activa — aumentan y suben más rápido */
+.chimenea.active .smoke::before,
+.chimenea.active .smoke::after{
+    animation-play-state:running;
+    opacity:1;
+}
+
+@keyframes rise{
+    0%{ transform:translate(-50%,0) scale(0.4); opacity:0 }
+    30%{ opacity:0.7 }
+    100%{ transform:translate(-60%,-120px) scale(1.2); opacity:0 }
+}
+
+.cabina{
+
+    position:absolute;
+
+    width:70px;
+    height:60px;
+
+    background:#93c5fd;
+
+    right:15px;
+    top:15px;
+
+    border-radius:10px;
+}
+
+/* RUEDAS */
+
+.rueda{
+
+    position:absolute;
+
+    width:40px;
+    height:40px;
+
+    background:#222;
+
+    border-radius:50%;
+
+    bottom:-20px;
+
+    left:35px;
+}
+
+.rueda2{
+
+    left:140px;
+}
+
+/* VAGONES */
+
+.vagon{
+
+    width:210px;
+
+    height:130px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #8b5cf6,
+        #c084fc
+    );
+
+    border-radius:25px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    cursor:grab;
+
+    box-shadow:
+    0 10px 20px
+    rgba(0,0,0,.25);
+
+    position:relative;
+}
+
+.vagon::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:15px;
+
+    width:120px;
+
+    height:25px;
+
+    background:
+    rgba(255,255,255,.4);
+
+    border-radius:10px;
+}
+
+.ventanasVagon{
+
+    position:absolute;
+
+    top:18px;
+
+    left:20px;
+
+    width:150px;
+
+    height:28px;
+
+    border-radius:8px;
+
+    background:
+    repeating-linear-gradient(
+        90deg,
+        #93c5fd 0px,
+        #93c5fd 25px,
+        white 25px,
+        white 35px
+    );
+}
+
+.numero{
+
+    color:white;
+
+    font-size:38px;
+
+    margin-top:25px;
+
+    font-weight:bold;
+}
+
+/* ========================================
+                MENSAJE
+======================================== */
+
+#mensaje{
+
+    position:absolute;
+
+    left:50%;
+
+    transform:
+    translateX(-50%);
+
+    bottom:30px;
+
+    padding:12px 25px;
+
+    background:
+    rgba(255,255,255,.9);
+
+    border-radius:20px;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    box-shadow:
+    0 5px 15px
+    rgba(0,0,0,.15);
+}
+
+/* ========================================
+                BOTONES
+======================================== */
+
+.botones{
+
+    position:absolute;
+
+    right:20px;
+
+    bottom:20px;
+
+    display:flex;
+
+    flex-direction:row;
+
+    gap:12px;
+
+    z-index:50;
+}
+
+button{
+
+    padding:12px 22px;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    border:none;
+
+    border-radius:18px;
+
+    color:white;
+
+    cursor:pointer;
+
+    box-shadow:
+    0 5px 10px rgba(0,0,0,.2);
+
+    transition:.3s;
+}
+
+#btnComprobar{
+
+    background:
+    linear-gradient(
+        #53d53d,
+        #2eb82e
+    );
+}
+
+#btnNuevo{
+
+    background:
+    linear-gradient(
+        #a855f7,
+        #7c3aed
+    );
+}
+
+button:hover{
+
+    transform:scale(1.05);
+}
+
+#confeti{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    overflow:hidden;
+
+    z-index:9998;
+}
+
+.confeti{
+
+    position:absolute;
+
+    width:12px;
+
+    height:12px;
+
+    animation:
+    caer 3s linear forwards;
+}
+
+@keyframes caer{
+
+    from{
+
+        transform:
+        translateY(-50px)
+        rotate(0deg);
+    }
+
+    to{
+
+        transform:
+        translateY(120vh)
+        rotate(720deg);
+    }
+}

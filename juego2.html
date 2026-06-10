@@ -1,18 +1,23 @@
 ﻿<!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rainbow Math Flight</title>
-    <link rel="stylesheet" href="css/caja1.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rainbow Math Flight</title>
+
+<link rel="stylesheet" href="css/caja1.css">
 </head>
+
 <body>
 
 <div id="game">
 
+    <!-- SKY -->
     <div class="sky"></div>
 
+    <!-- HUD -->
     <div class="hud">
+
         <div class="score-box">
             ⭐ <span id="score">0</span>
         </div>
@@ -23,16 +28,22 @@
             </div>
         </div>
 
-        <div class="lives" id="lives">
-            ❤️❤️❤️
-        </div>
+        <div class="lives" id="lives">❤️❤️❤️</div>
+
     </div>
 
+    <!-- PLAYER -->
     <div id="player">
         <img src="img/rainbow.png" alt="Rainbow Dash">
     </div>
 
+    <!-- TRACK -->
     <div id="track">
+
+        <!-- ========================= -->
+        <!-- NIVEL 1: SUMA / RESTA -->
+        <!-- ========================= -->
+
         <div class="cloud-question" data-answered="false">
             <h2>7 + 5 = ?</h2>
             <div class="answers">
@@ -69,20 +80,95 @@
             </div>
         </div>
 
-        <div id="goal">🌈</div>
-    </div>
+        <!-- ========================= -->
+        <!-- NIVEL 2: MULTIPLICACIÓN -->
+        <!-- ========================= -->
 
-    <div class="message hidden" id="message">
-        <div class="message-box">
-            <h1 id="message-title">¡Felicidades!</h1>
-            <p id="message-text">Rainbow llegó al portal mágico porque resolviste todas las sumas y restas.</p>
-            <button id="restart">Jugar otra vez</button>
+        <div class="cloud-question level2" data-answered="false">
+            <h2>3 × 4 = ?</h2>
+            <div class="answers">
+                <button class="answer" data-correct="false">10</button>
+                <button class="answer" data-correct="true">12</button>
+                <button class="answer" data-correct="false">15</button>
+            </div>
         </div>
+
+        <div class="cloud-question level2" data-answered="false">
+            <h2>6 × 5 = ?</h2>
+            <div class="answers">
+                <button class="answer" data-correct="false">28</button>
+                <button class="answer" data-correct="false">32</button>
+                <button class="answer" data-correct="true">30</button>
+            </div>
+        </div>
+
+        <!-- ========================= -->
+        <!-- NIVEL 2: DIVISIÓN -->
+        <!-- ========================= -->
+
+        <div class="cloud-question level2" data-answered="false">
+            <h2>12 ÷ 3 = ?</h2>
+            <div class="answers">
+                <button class="answer" data-correct="false">2</button>
+                <button class="answer" data-correct="true">4</button>
+                <button class="answer" data-correct="false">6</button>
+            </div>
+        </div>
+
+        <div class="cloud-question level2" data-answered="false">
+            <h2>20 ÷ 5 = ?</h2>
+            <div class="answers">
+                <button class="answer" data-correct="false">2</button>
+                <button class="answer" data-correct="false">3</button>
+                <button class="answer" data-correct="true">4</button>
+            </div>
+        </div>
+
     </div>
 
-    <audio id="sound-correct" src="sonidos/click.mp3" preload="auto"></audio>
-    <audio id="sound-wrong" src="sonidos/click.mp3" preload="auto"></audio>
+    <!-- MESSAGE -->
+    <div class="message hidden" id="message">
+
+        <div class="message-box">
+
+            <h1 id="message-title">¡Felicidades!</h1>
+
+            <p id="message-text"></p>
+
+            <div id="results-table"></div>
+
+            <button id="restart">Jugar otra vez</button>
+
+        </div>
+
+    </div>
+
+    <!-- SONIDOS -->
+    <audio id="sound-correct" src="sonidos/click.mp3"></audio>
+    <audio id="sound-wrong" src="sonidos/click.mp3"></audio>
+
 </div>
+
+
+<!-- ========================= -->
+<!-- TRANSICIÓN CINEMATOGRÁFICA -->
+<!-- ========================= -->
+
+<div id="level-transition" class="hidden">
+
+    <div class="cinematic-sky"></div>
+
+    <div class="portal">
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="ring"></div>
+    </div>
+
+    <h1 class="transition-text">NIVEL 2 DESBLOQUEADO</h1>
+    <p class="transition-subtext">Multiplicaciones y Divisiones</p>
+
+</div>
+
 
 <script src="js/caja.js"></script>
 

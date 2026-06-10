@@ -1,21 +1,107 @@
-   // Obtener datos guardados
-    let nombre = localStorage.getItem("nombreUsuario");
-    let avatar = localStorage.getItem("avatarUsuario");
 
-    // Valores por defecto
-    if(!nombre){
-        nombre = {nombre};
-    }
 
-    if(!avatar){
-        avatar = "https://i.imgur.com/4Z7Dz6F.png";
-    }
+let nombre =
+localStorage.getItem(
+    "nombreUsuario"
+);
 
-    // Mostrar datos
-    document.getElementById("nombreUsuario").textContent = nombre;
+let avatar =
+localStorage.getItem(
+    "avatarUsuario"
+);
 
-    document.getElementById("mensaje").innerHTML =
-    `🌟 Bienvenido ${nombre},
-    ¿estás listo para aprender? 🌟`;
 
-    document.getElementById("avatar").src = avatar;
+if(!nombre){
+
+    nombre = "InvitadoUsuario";
+}
+
+if(!avatar){
+
+    avatar = "img/Avatar1.png";
+}
+
+
+document.getElementById(
+    "nombreUsuario"
+).textContent = nombre;
+
+
+document.getElementById(
+    "mensaje"
+).innerHTML =
+
+`🌟 Bienvenido ${nombre},<br>
+¿estás listo para aprender? 🌟`;
+
+
+document.getElementById(
+    "avatarUsuario"
+).src = avatar;
+
+
+function hablarBienvenida(){
+
+    window.speechSynthesis.cancel();
+
+    const speech =
+    new SpeechSynthesisUtterance(
+
+        `Bienvenido ${nombre}. Me alegra verte aquí.`
+
+    );
+
+    speech.lang = "es-ES";
+
+    speech.rate = 0.95;
+
+    speech.pitch = 1.1;
+
+    speech.volume = 1;
+
+    speechSynthesis.speak(speech);
+}
+
+
+function hablarInstruccion(){
+
+    const speech =
+    new SpeechSynthesisUtterance(
+
+        `Presiona el botón para comenzar la actividad o experiencia.`
+
+    );
+
+    speech.lang = "es-ES";
+
+    speech.rate = 0.95;
+
+    speech.pitch = 1.05;
+
+    speech.volume = 1;
+
+    speechSynthesis.speak(speech);
+}
+
+function reproducirVoces(){
+
+    hablarBienvenida();
+
+    setTimeout(() => {
+
+        hablarInstruccion();
+
+    }, 2500);
+}
+
+
+window.onload = () => {
+
+    reproducirVoces();
+};
+
+function ir4toBasico(){
+
+    window.location.href =
+    "juegos4to.html";
+}

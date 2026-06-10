@@ -1,152 +1,563 @@
-:root {
-    --hoja-oscura: #1a5e20;
-    --hoja-media: #2e7d32;
-    --hoja-clara: #4caf50;
-    --madera: #5d4037;
+/* =========================================
+                VARIABLES
+========================================= */
+
+:root{
+
+    --hoja1:#81c784;
+    --hoja2:#66bb6a;
+    --hoja3:#43a047;
+    --hoja4:#2e7d32;
+
+    --tronco1:#8d6e63;
+    --tronco2:#6d4c41;
+    --tronco3:#4e342e;
 }
 
-body {
-    margin: 0;
-    height: 100vh;
-    overflow: hidden;
-    background: linear-gradient(#87ceeb, #e0f7fa);
-    font-family: 'Comic Sans MS', sans-serif;
-    display: flex;
-    flex-direction: column;
-    align-items: center; /* Centrado horizontal global */
+/* =========================================
+                BODY
+========================================= */
+
+body{
+
+    margin:0;
+
+    width:100%;
+    height:100vh;
+
+    overflow:hidden;
+
+    font-family:'Comic Sans MS',sans-serif;
+
+    background-image:
+    url("../img/paisaje.png");
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
 }
 
-/* INTERFAZ */
-.ui {
-    text-align: center;
-    padding: 20px;
-    z-index: 100;
+/* =========================================
+                INTERFAZ
+========================================= */
+
+.ui{
+
+    position:absolute;
+
+    top:20px;
+
+    width:100%;
+
+    text-align:center;
+
+    z-index:1000;
 }
 
-h1 { color: #2e4600; text-shadow: 2px 2px white; margin: 0; }
+h1{
 
-#orden {
-    background: white;
-    padding: 10px 30px;
-    border-radius: 50px;
-    font-size: 1.3rem;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    margin-top: 10px;
-    display: inline-block;
+    margin:0;
+
+    font-size:3rem;
+
+    color:white;
+
+    text-shadow:
+    4px 4px #000;
 }
 
-/* ESCENA CENTRALIZADA */
-.escena {
-    position: relative;
-    width: 100%;
-    flex-grow: 1;
-    display: flex;
-    justify-content: center; 
-    align-items: center;    
+/* =========================================
+                ORDEN
+========================================= */
+
+#orden{
+
+    display:inline-block;
+
+    margin-top:15px;
+
+    padding:15px 35px;
+
+    background:white;
+
+    border-radius:50px;
+
+    border:5px solid #ffcc80;
+
+    font-size:1.5rem;
+
+    font-weight:bold;
+
+    color:#ff7043;
+
+    box-shadow:
+    0 6px 0 #bcaaa4;
 }
 
-/* ÁRBOL NATURAL REFORMADO */
-.arbol {
-    position: relative;
-    width: 500px;
-    height: 600px;
-    display: flex;
-    justify-content: center;
-    transform-origin: bottom center;
-    animation: balanceoNatural 6s ease-in-out infinite;
+/* =========================================
+                ESCENA
+========================================= */
+
+.escena{
+
+    position:relative;
+
+    width:100%;
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
 }
 
-@keyframes balanceoNatural {
-    0%, 100% { transform: rotate(-0.8deg); }
-    50% { transform: rotate(0.8deg); }
+/* =========================================
+            APPLEJACK
+========================================= */
+
+.applejack{
+
+    position:absolute;
+
+    left:40px;
+
+    bottom:40px;
+
+    width:240px;
+
+    z-index:400;
+
+    animation:
+    flotar 3s ease-in-out infinite;
+
+    user-select:none;
 }
 
-.tronco {
-    position: absolute;
-    bottom: 0;
-    width: 80px;
-    height: 350px;
-    background: linear-gradient(to right, #3e2723, var(--madera), #3e2723);
-    border-radius: 10px;
-    box-shadow: 10px 0 20px rgba(0,0,0,0.2);
+/* =========================================
+                DIÁLOGO
+========================================= */
+
+.dialogo{
+
+    position:absolute;
+
+    left:230px;
+
+    bottom:290px;
+
+    background:white;
+
+    padding:18px 25px;
+
+    border-radius:25px;
+
+    max-width:260px;
+
+    font-size:1.2rem;
+
+    font-weight:bold;
+
+    color:#ff7043;
+
+    border:5px solid #ffcc80;
+
+    z-index:500;
+
+    animation:
+    aparecer 1s ease;
 }
 
-/* Follaje Orgánico (Capas superpuestas para forma irregular) */
-.follaje {
-    position: absolute;
-    background: var(--hoja-media);
-    border-radius: 50%;
-    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2));
+.dialogo::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:25px;
+
+    bottom:-20px;
+
+    border-left:15px solid transparent;
+    border-right:15px solid transparent;
+
+    border-top:20px solid white;
 }
 
-.c1 { width: 350px; height: 250px; top: 50px; left: 75px; background: var(--hoja-clara); z-index: 4; }
-.c2 { width: 400px; height: 300px; top: 120px; left: 20px; background: var(--hoja-media); z-index: 3; }
-.c3 { width: 420px; height: 320px; top: 150px; left: 60px; background: var(--hoja-oscura); z-index: 2; }
-.c4 { width: 300px; height: 200px; top: 100px; right: 10px; background: var(--hoja-media); z-index: 3; }
+/* =========================================
+                ÁRBOL
+========================================= */
 
-/* MANZANAS */
-.manzana {
-    position: absolute;
-    width: 75px;
-    height: 75px;
-    cursor: pointer;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 28px;
-    font-weight: bold;
-    color: white;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
-    z-index: 50;
-    transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+.arbol{
+
+    position:relative;
+
+    width:550px;
+
+    height:700px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:flex-end;
+
+    transform-origin:bottom center;
+
+    animation:
+    moverArbol 6s ease-in-out infinite;
+
+    margin-top:120px;
 }
 
-.manzana::after {
-    content: "🍎";
-    position: absolute;
-    font-size: 70px;
-    z-index: -1;
+/* =========================================
+            MOVIMIENTO ÁRBOL
+========================================= */
+
+@keyframes moverArbol{
+
+    0%{
+        transform:rotate(-1deg);
+    }
+
+    50%{
+        transform:rotate(1deg);
+    }
+
+    100%{
+        transform:rotate(-1deg);
+    }
 }
 
-/* Posiciones repartidas por las "ramas" */
-.m1{ top:80px; left:210px; } 
-.m2{ top:150px; left:120px; } .m3{ top:150px; left:300px; }
-.m4{ top:230px; left:60px; }  .m5{ top:230px; left:210px; } .m6{ top:230px; left:360px; }
-.m7{ top:320px; left:100px; } .m8{ top:320px; left:210px; } .m9{ top:320px; left:320px; } 
-.m10{ top:200px; left:210px; }
+/* =========================================
+                TRONCO
+========================================= */
 
-/* PASTO */
-.pasto {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    height: 100px;
-    background: #388e3c;
-    z-index: 1;
-    border-top: 5px solid #2e7d32;
+.tronco{
+
+    position:absolute;
+
+    bottom:0;
+
+    width:85px;
+
+    height:230px;
+
+    border-radius:
+    50px 50px 15px 15px;
+
+    background:
+    linear-gradient(
+        90deg,
+        var(--tronco3),
+        var(--tronco2),
+        var(--tronco1),
+        var(--tronco2),
+        var(--tronco3)
+    );
+
+    box-shadow:
+    inset -8px 0 rgba(0,0,0,.15),
+    0 8px 18px rgba(0,0,0,.25);
 }
 
-/* ... (mismo código anterior de body, tronco y follaje) ... */
+/* ramas */
 
-/* MANZANAS REUBICADAS PARA NO TAPARSE */
-/* He distribuido las manzanas en un abanico más amplio */
-.m1  { top: 50px;  left: 212px; } /* Punta alta */
-.m2  { top: 130px; left: 100px; } 
-.m3  { top: 130px; left: 320px; }
-.m4  { top: 210px; left: 30px;  } 
-.m5  { top: 200px; left: 212px; } 
-.m6  { top: 210px; left: 390px; }
-.m7  { top: 300px; left: 80px;  } 
-.m8  { top: 320px; left: 180px; } 
-.m9  { top: 320px; left: 260px; } 
-.m10 { top: 300px; left: 360px; }
+.tronco::before,
+.tronco::after{
 
-/* ESTADO AL CAER AL PASTO */
-.en-suelo {
-    position: fixed !important;
-    z-index: 200;
-    pointer-events: none;
-    /* Aumentamos el tamaño al caer (escala 1.1 o 1.2 para que se vean grandes) */
-    transform: scale(1.1) !important; 
-    transition: all 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+    content:"";
+
+    position:absolute;
+
+    background:
+    linear-gradient(
+        180deg,
+        var(--tronco1),
+        var(--tronco3)
+    );
+
+    border-radius:50px;
+}
+
+.tronco::before{
+
+    width:28px;
+    height:100px;
+
+    left:-28px;
+    top:35px;
+
+    transform:
+    rotate(-35deg);
+}
+
+.tronco::after{
+
+    width:28px;
+    height:110px;
+
+    right:-28px;
+    top:20px;
+
+    transform:
+    rotate(35deg);
+}
+
+/* =========================================
+                HOJAS
+========================================= */
+
+.follaje{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    filter:
+    drop-shadow(0 10px 15px rgba(0,0,0,.2));
+}
+
+/* copa superior */
+
+.c1{
+
+    width:250px;
+    height:250px;
+
+    top:60px;
+    left:150px;
+
+    background:
+    radial-gradient(
+        circle at top,
+        #d0ffb7,
+        var(--hoja1) 40%,
+        var(--hoja2) 80%
+    );
+}
+
+/* copa izquierda */
+
+.c2{
+
+    width:300px;
+    height:300px;
+
+    top:170px;
+    left:70px;
+
+    background:
+    radial-gradient(
+        circle at top,
+        #c8f7c5,
+        var(--hoja2) 45%,
+        var(--hoja3) 85%
+    );
+}
+
+/* copa derecha */
+
+.c3{
+
+    width:300px;
+    height:300px;
+
+    top:170px;
+    left:240px;
+
+    background:
+    radial-gradient(
+        circle at top,
+        #b9f6ca,
+        var(--hoja1) 45%,
+        var(--hoja4) 85%
+    );
+}
+
+/* copa central abajo */
+
+.c4{
+
+    position:absolute;
+
+    width:360px;
+    height:260px;
+
+    top:280px;
+    left:95px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(
+        circle at top,
+        #a5d6a7,
+        var(--hoja3) 45%,
+        var(--hoja4) 90%
+    );
+
+    filter:
+    drop-shadow(0 10px 15px rgba(0,0,0,.2));
+}
+
+/* brillo suave */
+
+.c1::before,
+.c2::before,
+.c3::before,
+.c4::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:20px;
+
+    border-radius:50%;
+
+    background:
+    rgba(255,255,255,.08);
+}
+
+/* =========================================
+                MANZANAS
+========================================= */
+
+.manzana{
+
+    position:absolute;
+
+    width:70px;
+
+    height:70px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:2rem;
+
+    font-weight:bold;
+
+    color:white;
+
+    text-shadow:
+    2px 2px #000;
+
+    cursor:pointer;
+
+    z-index:600;
+
+    transition:.3s;
+}
+
+/* emoji manzana */
+
+.manzana::after{
+
+    content:"🍎";
+
+    position:absolute;
+
+    font-size:65px;
+
+    z-index:-1;
+}
+
+/* hover */
+
+.manzana:hover{
+
+    transform:scale(1.1);
+}
+
+/* =========================================
+        POSICIONES MANZANAS
+========================================= */
+
+.m1{ top:120px; left:240px; }
+
+.m2{ top:210px; left:120px; }
+
+.m3{ top:210px; left:360px; }
+
+.m4{ top:300px; left:90px; }
+
+.m5{ top:290px; left:240px; }
+
+.m6{ top:300px; left:390px; }
+
+.m7{ top:390px; left:150px; }
+
+.m8{ top:410px; left:230px; }
+
+.m9{ top:410px; left:320px; }
+
+.m10{ top:380px; left:390px; }
+
+/* =========================================
+            MANZANAS SUELO
+========================================= */
+
+.en-suelo{
+
+    position:fixed !important;
+
+    z-index:999;
+
+    pointer-events:auto;
+
+    transform:
+    scale(1.2);
+
+    transition:
+    all .8s cubic-bezier(
+    0.25,
+    0.1,
+    0.25,
+    1
+    );
+}
+
+/* =========================================
+            ANIMACIONES
+========================================= */
+
+@keyframes flotar{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+@keyframes aparecer{
+
+    from{
+
+        opacity:0;
+
+        transform:
+        scale(.5);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+        scale(1);
+    }
 }

@@ -512,3 +512,66 @@ body::before{
 
   transform:scale(1.08);
 }
+
+/* BARRA DE NUBES (PROGRESO) */
+.progress-clouds{
+  display:flex;
+  gap:12px;
+  margin-bottom:8px;
+}
+.cloud{
+  width:70px;
+  height:44px;
+  background:linear-gradient(180deg,#ffffff,#f0f8ff);
+  border-radius:40px;
+  position:relative;
+  box-shadow:0 6px 12px rgba(0,0,0,0.12);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  color:#6b6b6b;
+  transition:transform 0.35s, background 0.35s;
+}
+.cloud::before{
+  content:"";
+  position:absolute;
+  left:8px;
+  top:8px;
+  width:18px;
+  height:18px;
+  background:rgba(255,255,255,0.6);
+  border-radius:50%;
+}
+.cloud.done{
+  background:linear-gradient(180deg,#dfffe0,#b8ffc4);
+  color:#1b7a2f;
+  transform:translateY(-6px) scale(1.03);
+}
+
+/* ANIMACION DE REVELAR PREGUNTA */
+.question-box.pop{
+  animation:pop 0.35s ease;
+}
+@keyframes pop{
+  from{ transform:translateY(8px) scale(0.98); opacity:0 }
+  to{ transform:translateY(0) scale(1); opacity:1 }
+}
+
+/* OPCIONES: imagen de fondo y etiqueta de número */
+.number{
+  position:relative;
+  overflow:hidden;
+}
+.number img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0.15;
+}
+.number .num-value{
+  position:relative;
+  z-index:2;
+}

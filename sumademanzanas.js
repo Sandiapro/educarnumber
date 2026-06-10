@@ -26,6 +26,9 @@ document.getElementById("options");
 const dropZone =
 document.getElementById("dropZone");
 
+const progressClouds = document.getElementById("progressClouds");
+const questionBoxEl = document.getElementById("questionBox");
+
 const correcto =
 document.getElementById("correcto");
 
@@ -113,11 +116,24 @@ btnComenzar.addEventListener(
 
     );
 
+    renderProgressClouds();
+
     generarPregunta();
 
   }
 
 );
+
+function renderProgressClouds(){
+  if(!progressClouds) return;
+  progressClouds.innerHTML = '';
+  for(let i=0;i<totalEjercicios;i++){
+    const c = document.createElement('div');
+    c.className = 'cloud';
+    c.textContent = i+1;
+    progressClouds.appendChild(c);
+  }
+}
 
 /* GENERAR */
 
@@ -178,6 +194,12 @@ function generarPregunta(){
   operador.textContent =
   tipo;
 
+  // Animación de aparición de la pregunta
+  if(questionBoxEl){
+    questionBoxEl.classList.remove('pop');
+    setTimeout(()=> questionBoxEl.classList.add('pop'), 20);
+  }
+
   let respuestas = [
 
     resultado,
@@ -215,7 +237,7 @@ function generarPregunta(){
       colores[index]
     );
 
-    div.textContent = num;
+    div.innerHTML = `<img src="img/Avatar${(index%3)+1}.png" alt=""><span class="num-value">${num}</span>`;
 
    div.draggable = true;
 
@@ -306,6 +328,12 @@ dropZone.addEventListener(
       respuestasCorrectas++;
 
       ejerciciosCompletados++;
+
+      // Marcar nube de progreso como completada
+      const clouds = document.querySelectorAll('.progress-clouds .cloud');
+      if(clouds && clouds[ejerciciosCompletados-1]){
+        clouds[ejerciciosCompletados-1].classList.add('done');
+      }
 
       puntos.textContent =
       score;
@@ -530,6 +558,8 @@ finalBtn.addEventListener(
   "click",
 
   ()=>{
+
+    localStorage.setItem("pony-complete-4", "true");
 
     alert(
       "🎉 Excelente trabajo 🎉"

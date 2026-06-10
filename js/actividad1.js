@@ -1,102 +1,393 @@
 class ActividadMaestra {
+
     constructor() {
+
         this.progreso = 1;
+
         this.numerosOrdenados = [];
+
         this.voz = window.speechSynthesis;
-        // Quitamos la búsqueda del botón de aquí para evitar errores de carga
+
+        /* NUEVO */
+
+        this.devolviendo = false;
+
+        this.regreso = 1;
     }
 
     tocar(num, elemento) {
-        // Validación de seguridad
+
+        /* Validación */
+
         if (!elemento) return;
 
-        if (num === this.progreso) {
-            this.acierto(num, elemento);
-        } else {
-            this.notificarError(num);
+        /* =====================================
+                PRIMERA ETAPA
+        ===================================== */
+
+        if (!this.devolviendo) {
+
+            if (num === this.progreso) {
+
+                this.acierto(num, elemento);
+
+            } else {
+
+                this.notificarError(num);
+            }
+        }
+
+        /* =====================================
+                DEVOLVER MANZANAS
+        ===================================== */
+
+        else {
+
+            if (num === this.regreso) {
+
+                this.devolverManzana(
+                    num,
+                    elemento
+                );
+
+            } else {
+
+                this.hablar(
+                    `Debes devolver la manzana ${this.regreso}`
+                );
+            }
         }
     }
 
+    /* =========================================
+                ACIERTO
+    ========================================= */
+
     acierto(num, el) {
-        // 1. VOZ (Convertimos a String explícitamente)
+
+        /* voz */
+
         this.hablar(String(num));
 
-        this.numerosOrdenados.push(num);
-        const display = document.getElementById("orden");
-        if (display) display.innerText = `Números: ${this.numerosOrdenados.join(" - ")}`;
+        /* guardar */
 
-        // 2. MOVIMIENTO
-        const rect = el.getBoundingClientRect();
-        
-        // Estilos inmediatos para permitir el movimiento libre
+        this.numerosOrdenados.push(num);
+
+        const display =
+        document.getElementById("orden");
+
+        if (display){
+
+            display.innerText =
+            `Números: ${this.numerosOrdenados.join(" - ")}`;
+        }
+
+        /* guardar posición original */
+
+        if(!el.dataset.originalClass){
+
+            el.dataset.originalClass =
+            [...el.classList]
+            .find(c => c.startsWith("m"));
+        }
+
+        /* movimiento */
+
+        const rect =
+        el.getBoundingClientRect();
+
         el.style.position = 'fixed';
-        el.style.left = `${rect.left}px`;
-        el.style.top = `${rect.top}px`;
-        el.classList.add('en-suelo');
-        
+
+        el.style.left =
+        `${rect.left}px`;
+
+        el.style.top =
+        `${rect.top}px`;
+
+        el.classList.add(
+        'en-suelo'
+        );
+
         document.body.appendChild(el);
 
-        // Centrado dinámico
-        const spacing = 85;
-        const totalWidth = 10 * spacing;
-        const startX = (window.innerWidth - totalWidth) / 2;
-        
-        const targetX = startX + (num - 1) * spacing;
-        const targetY = window.innerHeight - 100;
+        /* centrar abajo */
 
-        // Forzamos un pequeño delay para que el navegador procese el cambio de DOM
+        const spacing = 85;
+
+        const totalWidth =
+        10 * spacing;
+
+        const startX =
+        (window.innerWidth - totalWidth) / 2;
+
+        const targetX =
+        startX + (num - 1) * spacing;
+
+        const targetY =
+        window.innerHeight - 100;
+
         requestAnimationFrame(() => {
+
             setTimeout(() => {
-                el.style.left = `${targetX}px`;
-                el.style.top = `${targetY}px`;
+
+                el.style.left =
+                `${targetX}px`;
+
+                el.style.top =
+                `${targetY}px`;
+
             }, 50);
         });
 
         this.progreso++;
-        if (this.progreso > 10) this.activarFaseJuego();
+
+        /* terminar primera fase */
+
+        if (this.progreso > 10){
+
+            this.activarFaseDevolver();
+        }
     }
+
+    /* =========================================
+            DEVOLVER MANZANA
+    ========================================= */
+
+    devolverManzana(num, el){
+
+        this.hablar(
+        `Muy bien, devolviste la manzana ${num}`
+        );
+
+        /* restaurar */
+
+        el.classList.remove(
+        'en-suelo'
+        );
+
+        el.style.position =
+        "absolute";
+
+        el.style.left = "";
+        el.style.top = "";
+
+        /* restaurar clase */
+
+        if(el.dataset.originalClass){
+
+            el.classList.add(
+            el.dataset.originalClass
+            );
+        }
+
+        /* mover al árbol */
+
+        const arbol =
+        document.querySelector(".arbol");
+
+        if(arbol){
+
+            arbol.appendChild(el);
+        }
+
+        this.regreso++;
+
+        const display =
+        document.getElementById("orden");
+
+        /* terminó */
+
+        if(this.regreso > 10){
+
+            if(display){
+
+                display.innerText =
+                "🎉 ¡Completaste el juego!";
+            }
+
+            this.hablar(
+            "Excelente trabajo. Ordenaste y devolviste todas las manzanas"
+            );
+
+            setTimeout(() => {
+
+                this.activarFaseJuego();
+
+            }, 2000);
+        }
+
+        else{
+
+            if(display){
+
+                display.innerText =
+                `Devuelve la manzana ${this.regreso}`;
+            }
+        }
+    }
+
+    /* =========================================
+                HABLAR
+    ========================================= */
 
     hablar(texto, animado = true) {
-        this.voz.cancel(); // Detener cualquier audio previo
-        const frase = new SpeechSynthesisUtterance(texto);
+
+        this.voz.cancel();
+
+        const frase =
+        new SpeechSynthesisUtterance(texto);
+
         frase.lang = 'es-ES';
-        frase.pitch = animado ? 1.4 : 1.0;
+
+        frase.pitch =
+        animado ? 1.4 : 1.0;
+
         frase.rate = 0.95;
+
         this.voz.speak(frase);
+
+        /* =====================================
+                BURBUJA APPLEJACK
+        ===================================== */
+
+        const dialogo =
+        document.getElementById(
+        "dialogo"
+        );
+
+        if(dialogo){
+
+            dialogo.innerText = texto;
+
+            dialogo.style.opacity =
+            "1";
+
+            clearTimeout(
+            this.dialogoTimeout
+            );
+
+            this.dialogoTimeout =
+            setTimeout(() => {
+
+                dialogo.style.opacity =
+                "0";
+
+            }, 4000);
+        }
     }
+
+    /* =========================================
+                ERROR
+    ========================================= */
 
     notificarError(numVisto) {
-        this.hablar(`¡Casi! Ese es el número ${numVisto}. Intenta buscar el ${this.progreso}`);
+
+        this.hablar(
+        `¡Casi! Ese es el número ${numVisto}. Busca el ${this.progreso}`
+        );
     }
 
+    /* =========================================
+            ACTIVAR DEVOLVER
+    ========================================= */
+
+    activarFaseDevolver(){
+
+        this.devolviendo = true;
+
+        const display =
+        document.getElementById("orden");
+
+        if(display){
+
+            display.innerText =
+            "🍎 Devuelve la manzana 1";
+        }
+
+        this.hablar(
+        "Muy bien. Ahora devuelve todas las manzanas al árbol en orden"
+        );
+    }
+
+    /* =========================================
+            ACTIVAR JUEGO
+    ========================================= */
+
     activarFaseJuego() {
-        const mensajeFinal = "¡Felicidades! Lo hiciste de maravilla. Ahora estamos listos para jugar. Toca el botón amarillo.";
-        
+
+        const mensajeFinal =
+        "¡Felicidades! Lo hiciste genial. Ahora toca el botón amarillo para continuar.";
+
         setTimeout(() => {
-            this.hablar(mensajeFinal);
-            // Buscamos el botón justo aquí
-            const btn = document.getElementById("btnSiguiente");
+
+            localStorage.setItem("pony-complete-3", "true");
+
+            this.hablar(
+            mensajeFinal
+            );
+
+            const btn =
+            document.getElementById(
+            "btnSiguiente"
+            );
+
             if (btn) {
-                btn.style.display = "inline-block";
-                btn.classList.add("entrada-suave");
+
+                btn.style.display =
+                "inline-block";
+
+                btn.classList.add(
+                "entrada-suave"
+                );
             }
+
         }, 1500);
     }
 }
 
-// INSTANCIACIÓN SEGURA
+/* =========================================
+            INSTANCIAR
+========================================= */
+
 let actividad;
-window.addEventListener('DOMContentLoaded', () => {
-    actividad = new ActividadMaestra();
+
+window.addEventListener(
+'DOMContentLoaded',
+
+() => {
+
+    actividad =
+    new ActividadMaestra();
 });
 
-// Función global para el onclick del HTML
+/* =========================================
+            FUNCIÓN GLOBAL
+========================================= */
+
 function tocar(n, e) {
-    if (actividad) actividad.tocar(n, e);
+
+    if (actividad){
+
+        actividad.tocar(n, e);
+    }
 }
 
+/* =========================================
+            IR AL JUEGO
+========================================= */
+
 function irAlJuego() {
-    document.body.style.transition = "opacity 0.5s";
-    document.body.style.opacity = "0";
-    setTimeout(() => window.location.href = "juego.html", 500);
+
+    document.body.style.transition =
+    "opacity 0.5s";
+
+    document.body.style.opacity =
+    "0";
+
+    setTimeout(() => {
+
+        window.location.href =
+        "juego.html";
+
+    }, 500);
 }

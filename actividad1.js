@@ -320,6 +320,8 @@ class ActividadMaestra {
 
         setTimeout(() => {
 
+            localStorage.setItem("pony-complete-3", "true");
+
             this.hablar(
             mensajeFinal
             );
