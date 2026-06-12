@@ -1,309 +1,434 @@
-﻿/* =========================
-RESET GENERAL
-========================= */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+﻿/* ==========================
+RESET
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-body {
-    font-family: "Arial", sans-serif;
-    overflow: hidden;
-    background: linear-gradient(to bottom, #6dd5fa, #ffffff);
+body{
+    font-family:'Comic Sans MS', sans-serif;
+    overflow:hidden;
 }
 
-/* =========================
-GAME AREA
-========================= */
-#game {
-    width: 100vw;
-    height: 100vh;
-    position: relative;
-    overflow: hidden;
+/* ==========================
+JUEGO
+========================== */
+
+#game{
+    width:100vw;
+    height:100vh;
+    position:relative;
+    overflow:hidden;
 }
 
-/* =========================
-CIELO ANIMADO
-========================= */
-.sky {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
+/* ==========================
+CIELO
+========================== */
+
+.sky{
+    position:absolute;
+    inset:0;
+
+    background:
+    linear-gradient(
         to bottom,
-        #7dd3fc,
-        #e0f7ff,
-        #ffffff
+        #6ec6ff 0%,
+        #b3e5ff 50%,
+        #ffffff 100%
     );
-    animation: skyMove 10s infinite alternate ease-in-out;
-    z-index: 0;
+
+    animation:skyMove 8s infinite alternate;
 }
 
-@keyframes skyMove {
-    0% { filter: brightness(1); }
-    100% { filter: brightness(1.08); }
+@keyframes skyMove{
+    from{
+        filter:brightness(1);
+    }
+
+    to{
+        filter:brightness(1.1);
+    }
 }
 
-/* =========================
+/* ==========================
 HUD
-========================= */
-.hud {
-    position: absolute;
-    top: 20px;
-    left: 20px;
-    right: 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    z-index: 50;
+========================== */
+
+.hud{
+    position:absolute;
+    top:20px;
+    left:20px;
+    right:20px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    z-index:100;
 }
 
 .score-box,
-.lives {
-    background: white;
-    padding: 12px 20px;
-    border-radius: 30px;
-    font-weight: bold;
-    font-size: 20px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+.lives{
+
+    background:white;
+
+    padding:12px 20px;
+
+    border-radius:40px;
+
+    font-size:22px;
+    font-weight:bold;
+
+    box-shadow:
+    0 8px 20px rgba(0,0,0,.15);
 }
 
-/* =========================
-PROGRESS BAR
-========================= */
-.progress-container {
-    width: 40%;
-    height: 18px;
-    background: #e5e7eb;
-    border-radius: 20px;
-    overflow: hidden;
+/* ==========================
+PROGRESO
+========================== */
+
+.progress-container{
+
+    width:45%;
+    height:20px;
+
+    background:white;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 5px 15px rgba(0,0,0,.15);
 }
 
-.progress-bar div {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #6366f1, #22c55e);
-    transition: width 0.4s ease;
+.progress-bar{
+    width:100%;
+    height:100%;
 }
 
-/* =========================
-PLAYER (RAINBOW)
-========================= */
-#player {
-    position: absolute;
-    left: 90px;
-    top: 55%;
-    width: 220px;
-    transform: translate(-50%, -50%);
-    z-index: 10;
-    transition: transform 0.4s ease;
-}
+#progress{
 
-/* aura rainbow */
-#player::before {
-    content: "";
-    position: absolute;
-    width: 260px;
-    height: 180px;
-    left: -20px;
-    top: -25px;
-    background: conic-gradient(
-        red, orange, yellow, green, blue, indigo, violet, red
+    width:0%;
+    height:100%;
+
+    background:
+    linear-gradient(
+        90deg,
+        #ff4fd8,
+        #7c3aed,
+        #2563eb
     );
-    border-radius: 50%;
-    filter: blur(35px);
-    opacity: 0.6;
-    z-index: -1;
+
+    transition:.5s;
 }
 
-#player img {
-    width: 100%;
-    animation: float 1.8s ease-in-out infinite;
+/* ==========================
+RAINBOW DASH
+========================== */
+
+#player{
+
+    position:absolute;
+
+    left:120px;
+    top:55%;
+
+    width:220px;
+
+    transform:
+    translate(-50%,-50%);
+
+    transition:.5s;
+
+    z-index:20;
 }
 
-@keyframes float {
-    0%,100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
+#player img{
+    width:100%;
+
+    animation:
+    fly 2s infinite ease-in-out;
 }
 
-/* =========================
-TRACK
-========================= */
-#track {
-    position: absolute;
-    left: 260px;
-    top: 55%;
-    transform: translateY(-50%);
-    display: flex;
-    gap: 50px;
-    z-index: 20;
+@keyframes fly{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-15px);
+    }
+
 }
 
-/* =========================
-NUBES (MUY SUAVES)
-========================= */
-.cloud-question {
-    width: 200px;
-    min-height: 140px;
-    padding: 20px;
-    text-align: center;
+/* ==========================
+PREGUNTAS
+========================== */
 
-    background: radial-gradient(circle at 30% 30%, #ffffff, #f1f5f9);
-    border-radius: 90px;
+#track{
+
+    position:absolute;
+
+    top:55%;
+    left:300px;
+
+    transform:translateY(-50%);
+
+    display:flex;
+
+    gap:60px;
+
+    z-index:10;
+}
+
+/* ==========================
+NUBES
+========================== */
+
+.cloud-question{
+
+    width:220px;
+    min-height:170px;
+
+    background:white;
+
+    border-radius:100px;
+
+    padding:25px;
+
+    text-align:center;
 
     box-shadow:
-        -20px 10px 0 #ffffff,
-        20px 10px 0 #ffffff,
-        0 12px 25px rgba(0,0,0,0.12);
+    -20px 15px 0 white,
+    20px 15px 0 white,
+    0 12px 25px rgba(0,0,0,.15);
 
-    transition: transform 0.4s ease, opacity 0.4s ease;
+    transition:.4s;
 }
 
-/* nivel 2 estilo distinto */
-.level2 {
-    background: radial-gradient(circle at 30% 30%, #fff7ed, #fde68a);
-    box-shadow:
-        -20px 10px 0 #fff,
-        20px 10px 0 #fff,
-        0 12px 25px rgba(245, 158, 11, 0.3);
+.cloud-question:hover{
+    transform:translateY(-5px);
 }
 
-/* texto nube */
-.cloud-question h2 {
-    font-size: 22px;
-    color: #1e3a8a;
-    margin-bottom: 10px;
+.cloud-question h2{
+
+    color:#2563eb;
+
+    margin-bottom:15px;
+
+    font-size:24px;
 }
 
-/* =========================
+/* ==========================
 RESPUESTAS
-========================= */
-.answers {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    flex-wrap: wrap;
+========================== */
+
+.answers{
+
+    display:flex;
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+    gap:10px;
 }
 
-.answer {
-    width: 55px;
-    height: 45px;
-    border: none;
-    border-radius: 50px;
-    background: white;
+.answer{
+
+    width:60px;
+    height:50px;
+
+    border:none;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    font-size:18px;
+    font-weight:bold;
+
+    background:white;
 
     box-shadow:
-        0 6px 12px rgba(0,0,0,0.12);
+    0 5px 12px rgba(0,0,0,.15);
 
-    font-size: 18px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
+    transition:.3s;
 }
 
-.answer:hover {
-    transform: scale(1.1);
-    background: #fde68a;
+.answer:hover{
+
+    transform:scale(1.1);
+
+    background:#fde68a;
 }
 
-.correct-answer {
-    background: #22c55e;
-    color: white;
+.correct-answer{
+
+    background:#22c55e !important;
+    color:white;
 }
 
-.wrong-answer {
-    background: #ef4444;
-    color: white;
+.wrong-answer{
+
+    background:#ef4444 !important;
+    color:white;
 }
 
-/* =========================
-ANIMACIONES NUBES
-========================= */
-.appear {
-    animation: appearCloud 0.5s ease forwards;
+/* ==========================
+DESAPARECER
+========================== */
+
+.disappear{
+
+    animation:
+    disappear .5s forwards;
 }
 
-.disappear {
-    animation: disappearCloud 0.5s ease forwards;
+@keyframes disappear{
+
+    from{
+        opacity:1;
+        transform:scale(1);
+    }
+
+    to{
+        opacity:0;
+        transform:scale(.6);
+    }
+
 }
 
-@keyframes appearCloud {
-    from { opacity: 0; transform: scale(0.8) translateY(10px); }
-    to { opacity: 1; transform: scale(1); }
+/* ==========================
+VENTANA FINAL
+========================== */
+
+.message{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+    rgba(0,0,0,.6);
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    z-index:999;
 }
 
-@keyframes disappearCloud {
-    from { opacity: 1; }
-    to { opacity: 0; transform: scale(0.7) translateY(-10px); }
+.hidden{
+    display:none;
 }
 
-/* =========================
-MENSAJE FINAL
-========================= */
-.message {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.5);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 200;
+.message-box{
+
+    width:450px;
+
+    background:white;
+
+    border-radius:25px;
+
+    padding:40px;
+
+    text-align:center;
+
+    box-shadow:
+    0 20px 60px rgba(0,0,0,.35);
+
+    animation:
+    popup .4s ease;
 }
 
-.message.hidden {
-    display: none;
+@keyframes popup{
+
+    from{
+        opacity:0;
+        transform:scale(.7);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+
 }
 
-.message-box {
-    background: white;
-    padding: 40px;
-    border-radius: 25px;
-    text-align: center;
-    width: 420px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+.message-box h1{
+
+    color:#2563eb;
+
+    margin-bottom:15px;
+
+    font-size:36px;
 }
 
-/* =========================
-TRANSICIÓN CINEMATOGRÁFICA
-========================= */
-#level-transition {
-    position: fixed;
-    inset: 0;
-    background: radial-gradient(circle, #0f172a, #000);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    z-index: 999;
-    color: white;
+.message-box p{
+
+    font-size:22px;
+
+    color:#444;
+
+    margin-bottom:25px;
 }
 
-#level-transition.hidden {
-    display: none;
+/* ==========================
+BOTÓN FINAL
+========================== */
+
+#restart{
+
+    border:none;
+
+    padding:15px 30px;
+
+    border-radius:15px;
+
+    cursor:pointer;
+
+    font-size:20px;
+    font-weight:bold;
+
+    color:white;
+
+    background:
+    linear-gradient(
+        45deg,
+        #2563eb,
+        #06b6d4
+    );
+
+    transition:.3s;
 }
 
-.portal {
-    width: 160px;
-    height: 160px;
-    border-radius: 50%;
-    border: 6px solid #60a5fa;
-    box-shadow: 0 0 40px #60a5fa;
-    animation: pulse 1.5s infinite;
+#restart:hover{
+
+    transform:scale(1.08);
 }
 
-@keyframes pulse {
-    0% { transform: scale(1); opacity: 0.8; }
-    50% { transform: scale(1.2); opacity: 1; }
-    100% { transform: scale(1); opacity: 0.8; }
-}
+/* ==========================
+RESPONSIVE
+========================== */
 
-.transition-text {
-    margin-top: 20px;
-    font-size: 28px;
-    font-weight: bold;
-}
+@media(max-width:1000px){
 
-.transition-subtext {
-    margin-top: 5px;
-    opacity: 0.8;
+    #track{
+        left:250px;
+        gap:30px;
+    }
+
+    .cloud-question{
+        width:180px;
+    }
+
+    #player{
+        width:170px;
+    }
 }

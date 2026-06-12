@@ -1,330 +1,279 @@
-﻿// ===============================
-// ELEMENTOS
-// ===============================
-
-const scoreElement = document.getElementById("score");
+﻿const scoreElement = document.getElementById("score");
 const progressBar = document.getElementById("progress");
 const livesElement = document.getElementById("lives");
+
 const player = document.getElementById("player");
+
 const messageOverlay = document.getElementById("message");
 const messageTitle = document.getElementById("message-title");
 const messageText = document.getElementById("message-text");
+
 const restartButton = document.getElementById("restart");
-const correctSound = document.getElementById("sound-correct");
-const wrongSound = document.getElementById("sound-wrong");
-const goal = document.getElementById("goal");
 
-const questions = Array.from(document.querySelectorAll(".cloud-question"));
-const totalQuestions = questions.length;
+const correctSound =
+document.getElementById("sound-correct");
 
-// ===============================
-// VARIABLES
-// ===============================
+const wrongSound =
+document.getElementById("sound-wrong");
+
+const questions =
+Array.from(
+document.querySelectorAll(".cloud-question")
+);
+
+const totalQuestions =
+questions.length;
 
 let score = 0;
 let completed = 0;
 let playerStep = 0;
 let currentAttempts = 0;
 
-const SUMA_RESTA_COUNT = 4;
-let currentLevel = 1; // 🔥 1 = suma/resta, 2 = mult/div
+// ===========================
+// VIDAS
+// ===========================
 
-let questionAttempts = {};
+function updateLives(){
 
-questions.forEach((q, index) => {
-    questionAttempts[index] = { correct: 0, incorrect: 0 };
-});
+    const maxLives = 2;
 
-
-// ===============================
-// HUD
-// ===============================
-
-function updateLives() {
-    const maxAttempts = 2;
-    const remaining = Math.max(0, maxAttempts - currentAttempts);
+    const remaining =
+    Math.max(
+        0,
+        maxLives - currentAttempts
+    );
 
     livesElement.textContent =
         "❤️".repeat(remaining) +
-        "🤍".repeat(maxAttempts - remaining);
+        "🤍".repeat(maxLives - remaining);
 }
 
-function updateProgress() {
-    const percent = (completed / totalQuestions) * 100;
-    progressBar.style.width = `${percent}%`;
+// ===========================
+// PROGRESO
+// ===========================
+
+function updateProgress(){
+
+    progressBar.style.width =
+    `${(completed / totalQuestions) * 100}%`;
+
 }
 
-
-// ===============================
+// ===========================
 // SONIDOS
-// ===============================
+// ===========================
 
-function playSound(audio) {
-    if (!audio) return;
+function playSound(audio){
+
+    if(!audio) return;
+
     audio.currentTime = 0;
-    audio.play().catch(() => {});
+
+    audio.play()
+    .catch(() => {});
+
 }
 
+// ===========================
+// MOVIMIENTO
+// ===========================
 
-// ===============================
-// TRANSICIÓN CINEMATOGRÁFICA
-// ===============================
+function animatePlayerForward(){
 
-function showLevelTransition(callback) {
+    playerStep += 140;
 
-    const screen = document.getElementById("level-transition");
+    player.style.transform =
+    `translate(-50%, -50%)
+    translateX(${playerStep}px)`;
 
-    if (!screen) {
-        callback();
-        return;
-    }
-
-    screen.classList.remove("hidden");
-
-    setTimeout(() => {
-        screen.classList.add("hidden");
-        callback();
-    }, 2800);
 }
 
+// ===========================
+// MENSAJE
+// ===========================
 
-// ===============================
-// MENSAJES
-// ===============================
+function showMessage(title,text){
 
-function showMessage(title, text) {
     messageTitle.textContent = title;
     messageText.textContent = text;
+
     messageOverlay.classList.remove("hidden");
+
 }
 
-
-// ===============================
-// MOVIMIENTO RAINBOW
-// ===============================
-
-function animatePlayerForward() {
-    playerStep += 120;
-    player.style.transform =
-        `translate(-50%, -50%) translateX(${playerStep}px)`;
-}
-
-
-// ===============================
-// CAMBIO A NIVEL 2
-// ===============================
-
-function startLevel2() {
-
-    currentLevel = 2;
-
-    showLevelTransition(() => {
-
-        showMessage(
-            "🌈 Nivel 2 desbloqueado",
-            "Ahora vienen Multiplicaciones y Divisiones"
-        );
-
-        // ocultar nivel 1
-        questions.forEach((q, i) => {
-            if (i < SUMA_RESTA_COUNT) q.style.display = "none";
-        });
-
-        // mostrar nivel 2
-        let first = null;
-
-        questions.forEach((q, i) => {
-            if (i >= SUMA_RESTA_COUNT) {
-                q.style.display = "none";
-                if (!first) first = q;
-            }
-        });
-
-        setTimeout(() => {
-            if (first) {
-                first.style.display = "";
-                first.classList.add("appear");
-            }
-        }, 800);
-    });
-}
-
-
-// ===============================
+// ===========================
 // RESPUESTA CORRECTA
-// ===============================
+// ===========================
 
-function handleCorrect(question, button) {
+function handleCorrect(question,button){
 
     question.dataset.answered = "true";
 
     score += 10;
     completed++;
 
-    const index = questions.indexOf(question);
-    questionAttempts[index].correct++;
-
     scoreElement.textContent = score;
 
-    button.classList.add("correct-answer");
     playSound(correctSound);
+
+    button.classList.add(
+        "correct-answer"
+    );
+
     animatePlayerForward();
+
     updateProgress();
 
-    question.classList.add("disappear");
+    currentAttempts = 0;
+
+    updateLives();
+
+    question.classList.add(
+        "disappear"
+    );
 
     setTimeout(() => {
-        question.style.display = "none";
-    }, 500);
 
+        question.style.display =
+        "none";
 
-    // =========================
-    // PASAR A NIVEL 2
-    // =========================
-    if (completed === SUMA_RESTA_COUNT && currentLevel === 1) {
-        setTimeout(() => startLevel2(), 800);
-        currentAttempts = 0;
-        updateLives();
-        return;
-    }
+    },500);
 
-
-    // =========================
     // FIN DEL JUEGO
-    // =========================
-    if (completed === totalQuestions) {
+
+    if(completed === totalQuestions){
 
         setTimeout(() => {
 
             showMessage(
-                "🏆 ¡Campeón!",
-                "Terminaste todo el juego"
+                "🏆 ¡Felicidades!",
+                `Completaste el nivel con ${score} puntos.`
             );
 
-            displayResultsTable();
+        },700);
 
-            if (goal) {
-                goal.classList.add("unlocked");
-                goal.onclick = () => {
-                    window.location.href = "juego3.html";
-                };
-            }
-
-        }, 800);
-
-        return;
     }
 
-
-    currentAttempts = 0;
-    updateLives();
 }
 
-
-// ===============================
+// ===========================
 // RESPUESTA INCORRECTA
-// ===============================
+// ===========================
 
-function handleWrong(question, button) {
+function handleWrong(question,button){
 
     currentAttempts++;
 
-    const index = questions.indexOf(question);
-    questionAttempts[index].incorrect++;
-
     updateLives();
 
-    button.classList.add("wrong-answer");
+    playSound(wrongSound);
+
+    button.classList.add(
+        "wrong-answer"
+    );
 
     setTimeout(() => {
-        button.classList.remove("wrong-answer");
-    }, 400);
 
+        button.classList.remove(
+            "wrong-answer"
+        );
 
-    if (currentAttempts >= 2) {
+    },400);
+
+    if(currentAttempts >= 2){
 
         setTimeout(() => {
 
             showMessage(
-                "😅 Intenta otra vez",
-                "Se reiniciará el nivel"
+                "😢 Inténtalo otra vez",
+                "Te quedaste sin vidas."
             );
 
-            setTimeout(() => {
-                window.location.reload();
-            }, 2000);
+            restartButton.textContent =
+            "🔄 Reintentar";
 
-        }, 500);
+        },500);
+
     }
+
 }
 
+// ===========================
+// BOTONES RESPUESTA
+// ===========================
 
-// ===============================
-// EVENTOS
-// ===============================
+questions.forEach(question => {
 
-questions.forEach((question) => {
+    const buttons =
+    question.querySelectorAll(
+        ".answer"
+    );
 
-    const buttons = question.querySelectorAll(".answer");
+    buttons.forEach(button => {
 
-    buttons.forEach((button) => {
+        button.addEventListener(
+            "click",
+            () => {
 
-        button.addEventListener("click", () => {
+                if(
+                    question.dataset.answered
+                    === "true"
+                ){
+                    return;
+                }
 
-            if (question.dataset.answered === "true") return;
+                if(
+                    button.dataset.correct
+                    === "true"
+                ){
 
-            if (button.dataset.correct === "true") {
-                handleCorrect(question, button);
-            } else {
-                handleWrong(question, button);
+                    handleCorrect(
+                        question,
+                        button
+                    );
+
+                }else{
+
+                    handleWrong(
+                        question,
+                        button
+                    );
+
+                }
+
             }
-
-        });
+        );
 
     });
 
 });
 
+// ===========================
+// BOTÓN FINAL
+// ===========================
 
-// ===============================
-// TABLA FINAL
-// ===============================
+restartButton.addEventListener(
+    "click",
+    () => {
 
-function displayResultsTable() {
+        if(completed === totalQuestions){
 
-    const container = document.getElementById("results-table");
-    if (!container) return;
+            window.location.href =
+            "todos.html";
 
-    let html = `
-        <table>
-        <tr style="background:#6366f1;color:white;">
-            <th>Operación</th>
-            <th>Correctas</th>
-            <th>Incorrectas</th>
-        </tr>
-    `;
+        }else{
 
-    questions.forEach((q, i) => {
+            location.reload();
 
-        const problem = q.querySelector("h2").textContent;
+        }
 
-        html += `
-            <tr>
-                <td>${problem}</td>
-                <td>${questionAttempts[i].correct}</td>
-                <td>${questionAttempts[i].incorrect}</td>
-            </tr>
-        `;
-    });
+    }
+);
 
-    html += "</table>";
-    container.innerHTML = html;
-}
-
-
-// ===============================
+// ===========================
 // INICIO
-// ===============================
+// ===========================
 
 updateLives();
+updateProgress();
 updateProgress();
